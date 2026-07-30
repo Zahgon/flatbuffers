@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -59,15 +61,12 @@ enum class BinaryRegionType {
 
 template <typename T>
 static inline std::string ToHex(T i, size_t width = sizeof(T)) {
-  std::stringstream stream;
-  stream << std::hex << std::uppercase << std::setfill('0')
-         << std::setw(static_cast<int>(width)) << i;
-  return stream.str();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Specialized version for uint8_t that don't work well with std::hex.
 static inline std::string ToHex(uint8_t i) {
-  return ToHex<int>(static_cast<int>(i), 2);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 enum class BinaryRegionStatus {
@@ -204,79 +203,11 @@ struct BinarySection {
 };
 
 inline static BinaryRegionType GetRegionType(reflection::BaseType base_type) {
-  switch (base_type) {
-    case reflection::UType:
-      return BinaryRegionType::UType;
-    case reflection::Bool:
-      return BinaryRegionType::Uint8;
-    case reflection::Byte:
-      return BinaryRegionType::Uint8;
-    case reflection::UByte:
-      return BinaryRegionType::Uint8;
-    case reflection::Short:
-      return BinaryRegionType::Int16;
-    case reflection::UShort:
-      return BinaryRegionType::Uint16;
-    case reflection::Int:
-      return BinaryRegionType::Uint32;
-    case reflection::UInt:
-      return BinaryRegionType::Uint32;
-    case reflection::Long:
-      return BinaryRegionType::Int64;
-    case reflection::ULong:
-      return BinaryRegionType::Uint64;
-    case reflection::Float:
-      return BinaryRegionType::Float;
-    case reflection::Double:
-      return BinaryRegionType::Double;
-    default:
-      return BinaryRegionType::Unknown;
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline static std::string ToString(const BinaryRegionType type) {
-  switch (type) {
-    case BinaryRegionType::UOffset:
-      return "UOffset32";
-    case BinaryRegionType::UOffset64:
-      return "UOffset64";
-    case BinaryRegionType::SOffset:
-      return "SOffset32";
-    case BinaryRegionType::VOffset:
-      return "VOffset16";
-    case BinaryRegionType::Bool:
-      return "bool";
-    case BinaryRegionType::Char:
-      return "char";
-    case BinaryRegionType::Byte:
-      return "int8_t";
-    case BinaryRegionType::Uint8:
-      return "uint8_t";
-    case BinaryRegionType::Uint16:
-      return "uint16_t";
-    case BinaryRegionType::Uint32:
-      return "uint32_t";
-    case BinaryRegionType::Uint64:
-      return "uint64_t";
-    case BinaryRegionType::Int8:
-      return "int8_t";
-    case BinaryRegionType::Int16:
-      return "int16_t";
-    case BinaryRegionType::Int32:
-      return "int32_t";
-    case BinaryRegionType::Int64:
-      return "int64_t";
-    case BinaryRegionType::Double:
-      return "double";
-    case BinaryRegionType::Float:
-      return "float";
-    case BinaryRegionType::UType:
-      return "UType8";
-    case BinaryRegionType::Unknown:
-      return "?uint8_t";
-    default:
-      return "todo";
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 class BinaryAnnotator {
@@ -292,7 +223,9 @@ class BinaryAnnotator {
         root_table_(""),
         binary_(binary),
         binary_length_(binary_length),
-        is_size_prefixed_(is_size_prefixed) {}
+        is_size_prefixed_(is_size_prefixed) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   BinaryAnnotator(const reflection::Schema* schema,
                   const std::string& root_table, const uint8_t* binary,
@@ -303,7 +236,9 @@ class BinaryAnnotator {
         root_table_(root_table),
         binary_(binary),
         binary_length_(binary_length),
-        is_size_prefixed_(is_size_prefixed) {}
+        is_size_prefixed_(is_size_prefixed) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::map<uint64_t, BinarySection> Annotate();
 
@@ -353,93 +288,62 @@ class BinaryAnnotator {
   void FixMissingSections();
 
   inline bool IsValidOffset(const uint64_t offset) const {
-    return offset < binary_length_;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Determines if performing a GetScalar request for `T` at `offset` would read
   // passed the end of the binary.
   template <typename T>
   inline bool IsValidRead(const uint64_t offset) const {
-    return IsValidRead(offset, sizeof(T));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline bool IsValidRead(const uint64_t offset, const uint64_t length) const {
-    return length < binary_length_ && IsValidOffset(offset + length - 1);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Calculate the number of bytes remaining from the given offset. If offset is
   // > binary_length, 0 is returned.
   uint64_t RemainingBytes(const uint64_t offset) const {
-    return IsValidOffset(offset) ? binary_length_ - offset : 0;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   flatbuffers::Optional<T> ReadScalar(const uint64_t offset) const {
-    if (!IsValidRead<T>(offset)) {
-      return flatbuffers::nullopt;
-    }
-
-    return flatbuffers::ReadScalar<T>(binary_ + offset);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Adds the provided `section` keyed by the `offset` it occurs at. If a
   // section is already added at that offset, it doesn't replace the existing
   // one.
   void AddSection(const uint64_t offset, const BinarySection& section) {
-    sections_.insert(std::make_pair(offset, section));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool IsInlineField(const reflection::Field* const field) {
-    if (field->type()->base_type() == reflection::BaseType::Obj) {
-      return schema_->objects()->Get(field->type()->index())->is_struct();
-    }
-    return IsScalar(field->type()->base_type());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool IsUnionType(const reflection::BaseType type) {
-    return (type == reflection::BaseType::UType ||
-            type == reflection::BaseType::Union);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool IsUnionType(const reflection::Field* const field) {
-    return IsUnionType(field->type()->base_type()) &&
-           field->type()->index() >= 0;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool IsValidUnionValue(const reflection::Field* const field,
                          const uint8_t value) {
-    return IsUnionType(field) &&
-           IsValidUnionValue(field->type()->index(), value);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool IsValidUnionValue(const uint32_t enum_id, const uint8_t value) {
-    if (enum_id >= schema_->enums()->size()) {
-      return false;
-    }
-
-    const reflection::Enum* enum_def = schema_->enums()->Get(enum_id);
-
-    if (enum_def == nullptr) {
-      return false;
-    }
-
-    return value < enum_def->values()->size();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   uint64_t GetElementSize(const reflection::Field* const field) {
-    if (IsScalar(field->type()->element())) {
-      return GetTypeSize(field->type()->element());
-    }
-
-    switch (field->type()->element()) {
-      case reflection::BaseType::Obj: {
-        auto obj = schema_->objects()->Get(field->type()->index());
-        return obj->is_struct() ? obj->bytesize() : sizeof(uint32_t);
-      }
-      default:
-        return sizeof(uint32_t);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool ContainsSection(const uint64_t offset);
 

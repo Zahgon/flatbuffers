@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2014 Google Inc. All rights reserved.
  *
@@ -42,69 +44,87 @@ class FlatBufMethod : public grpc_generator::Method {
   enum Streaming { kNone, kClient, kServer, kBiDi };
 
   FlatBufMethod(const RPCCall* method) : method_(method) {
-    streaming_ = kNone;
-    auto val = method_->attributes.Lookup("streaming");
-    if (val) {
-      if (val->constant == "client") streaming_ = kClient;
-      if (val->constant == "server") streaming_ = kServer;
-      if (val->constant == "bidi") streaming_ = kBiDi;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  grpc::string GetLeadingComments(const grpc::string) const { return ""; }
+  grpc::string GetLeadingComments(const grpc::string) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  grpc::string GetTrailingComments(const grpc::string) const { return ""; }
+  grpc::string GetTrailingComments(const grpc::string) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<grpc::string> GetAllComments() const {
-    return method_->doc_comment;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string name() const { return method_->name; }
+  std::string name() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // TODO: This method need to incorporate namespace for C++ side. Other
   // language bindings simply don't use this method.
   std::string GRPCType(const StructDef& sd) const {
-    return "flatbuffers::grpc::Message<" + sd.name + ">";
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<std::string> get_input_namespace_parts() const {
-    return (*method_->request).defined_namespace->components;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string get_input_type_name() const { return (*method_->request).name; }
+  std::string get_input_type_name() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<std::string> get_output_namespace_parts() const {
-    return (*method_->response).defined_namespace->components;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string get_output_type_name() const { return (*method_->response).name; }
+  std::string get_output_type_name() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool get_module_and_message_path_input(grpc::string* /*str*/,
                                          grpc::string /*generator_file_name*/,
                                          bool /*generate_in_pb2_grpc*/,
                                          grpc::string /*import_prefix*/) const {
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool get_module_and_message_path_output(
       grpc::string* /*str*/, grpc::string /*generator_file_name*/,
       bool /*generate_in_pb2_grpc*/, grpc::string /*import_prefix*/) const {
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string get_fb_builder() const { return "builder"; }
+  std::string get_fb_builder() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string input_type_name() const { return GRPCType(*method_->request); }
+  std::string input_type_name() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string output_type_name() const { return GRPCType(*method_->response); }
+  std::string output_type_name() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  bool NoStreaming() const { return streaming_ == kNone; }
+  bool NoStreaming() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  bool ClientStreaming() const { return streaming_ == kClient; }
+  bool ClientStreaming() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  bool ServerStreaming() const { return streaming_ == kServer; }
+  bool ServerStreaming() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  bool BidiStreaming() const { return streaming_ == kBiDi; }
+  bool BidiStreaming() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   const RPCCall* method_;
@@ -113,33 +133,40 @@ class FlatBufMethod : public grpc_generator::Method {
 
 class FlatBufService : public grpc_generator::Service {
  public:
-  FlatBufService(const ServiceDef* service) : service_(service) {}
+  FlatBufService(const ServiceDef* service) : service_(service) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  grpc::string GetLeadingComments(const grpc::string) const { return ""; }
+  grpc::string GetLeadingComments(const grpc::string) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  grpc::string GetTrailingComments(const grpc::string) const { return ""; }
+  grpc::string GetTrailingComments(const grpc::string) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<grpc::string> GetAllComments() const {
-    return service_->doc_comment;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<grpc::string> namespace_parts() const {
-    return service_->defined_namespace->components;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string name() const { return service_->name; }
+  std::string name() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
   bool is_internal() const {
-    return service_->Definition::attributes.Lookup("private") ? true : false;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   int method_count() const {
-    return static_cast<int>(service_->calls.vec.size());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::unique_ptr<const grpc_generator::Method> method(int i) const {
-    return std::unique_ptr<const grpc_generator::Method>(
-        new FlatBufMethod(service_->calls.vec[i]));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   const ServiceDef* service_;
@@ -152,60 +179,30 @@ class FlatBufPrinter : public grpc_generator::Printer {
         escape_char_('$'),
         indent_(0),
         indentation_size_(2),
-        indentation_type_(indentation_type) {}
+        indentation_type_(indentation_type) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void Print(const std::map<std::string, std::string>& vars,
              const char* string_template) {
-    std::string s = string_template;
-    // Replace any occurrences of strings in "vars" that are surrounded
-    // by the escape character by what they're mapped to.
-    size_t pos;
-    while ((pos = s.find(escape_char_)) != std::string::npos) {
-      // Found an escape char, must also find the closing one.
-      size_t pos2 = s.find(escape_char_, pos + 1);
-      // If placeholder not closed, ignore.
-      if (pos2 == std::string::npos) break;
-      auto it = vars.find(s.substr(pos + 1, pos2 - pos - 1));
-      // If unknown placeholder, ignore.
-      if (it == vars.end()) break;
-      // Subtitute placeholder.
-      s.replace(pos, pos2 - pos + 1, it->second);
-    }
-    Print(s.c_str());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void Print(const char* s) {
-    if (s == nullptr || *s == '\0') {
-      return;
-    }
-    // Add this string, but for each part separated by \n, add indentation.
-    for (;;) {
-      // Current indentation.
-      str_->insert(str_->end(), indent_ * indentation_size_, indentation_type_);
-      // See if this contains more than one line.
-      const char* lf = strchr(s, '\n');
-      if (lf) {
-        (*str_) += std::string(s, lf + 1);
-        s = lf + 1;
-        if (!*s) break;  // Only continue if there's more lines.
-      } else {
-        (*str_) += s;
-        break;
-      }
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void SetIndentationSize(const size_t size) {
-    FLATBUFFERS_ASSERT(str_->empty());
-    indentation_size_ = size;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  void Indent() { indent_++; }
+  void Indent() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void Outdent() {
-    FLATBUFFERS_ASSERT(indent_ > 0);
-    indent_--;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   std::string* str_;
@@ -228,79 +225,56 @@ class FlatBufFile : public grpc_generator::File {
 
   FlatBufFile(const Parser& parser, const std::string& file_name,
               Language language)
-      : parser_(parser), file_name_(file_name), language_(language) {}
+      : parser_(parser), file_name_(file_name), language_(language) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   FlatBufFile& operator=(const FlatBufFile&);
 
-  grpc::string GetLeadingComments(const grpc::string) const { return ""; }
+  grpc::string GetLeadingComments(const grpc::string) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  grpc::string GetTrailingComments(const grpc::string) const { return ""; }
+  grpc::string GetTrailingComments(const grpc::string) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<grpc::string> GetAllComments() const {
-    return std::vector<grpc::string>();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string filename() const { return file_name_; }
+  std::string filename() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::string filename_without_ext() const {
-    return StripExtension(file_name_);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::string package() const {
-    return parser_.current_namespace_->GetFullyQualifiedName("");
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::vector<std::string> package_parts() const {
-    return parser_.current_namespace_->components;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::string additional_headers() const {
-    switch (language_) {
-      case kLanguageCpp: {
-        if (!parser_.opts.grpc_additional_headers.empty()) {
-          std::string result = "";
-          for (const std::string& header :
-               parser_.opts.grpc_additional_headers) {
-            if (!result.empty()) result += "\n";
-            result += "#include \"" + header + "\"";
-          }
-          return result;
-        }
-        return "#include \"flatbuffers/grpc.h\"\n";
-      }
-      case kLanguageGo: {
-        return "import \"github.com/google/flatbuffers/go\"";
-      }
-      case kLanguageJava: {
-        return "import com.google.flatbuffers.grpc.FlatbuffersUtils;";
-      }
-      case kLanguagePython: {
-        return "";
-      }
-      case kLanguageSwift: {
-        return "";
-      }
-      case kLanguageTS: {
-        return "";
-      }
-    }
-    return "";
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   int service_count() const {
-    return static_cast<int>(parser_.services_.vec.size());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::unique_ptr<const grpc_generator::Service> service(int i) const {
-    return std::unique_ptr<const grpc_generator::Service>(
-        new FlatBufService(parser_.services_.vec[i]));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::unique_ptr<grpc_generator::Printer> CreatePrinter(
       std::string* str, const char indentation_type = ' ') const {
-    return std::unique_ptr<grpc_generator::Printer>(
-        new FlatBufPrinter(str, indentation_type));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   const Parser& parser_;
@@ -315,27 +289,13 @@ class GoGRPCGenerator : public flatbuffers::BaseGenerator {
       : BaseGenerator(parser, path, file_name, "", "" /*Unused*/, "go"),
         parser_(parser),
         path_(path),
-        file_name_(file_name) {}
+        file_name_(file_name) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool generate() {
-    FlatBufFile file(parser_, file_name_, FlatBufFile::kLanguageGo);
-    grpc_go_generator::Parameters p;
-    p.custom_method_io_type = "flatbuffers.Builder";
-    for (int i = 0; i < file.service_count(); i++) {
-      auto service = file.service(i);
-      const Definition* def = parser_.services_.vec[i];
-      p.package_name = LastNamespacePart(*(def->defined_namespace));
-      p.service_prefix =
-          def->defined_namespace->GetFullyQualifiedName("");  // file.package();
-      std::string output =
-          grpc_go_generator::GenerateServiceSource(&file, service.get(), &p);
-      std::string filename =
-          NamespaceDir(*def->defined_namespace) + def->name + "_grpc.go";
-      if (!parser_.opts.file_saver->SaveFile(filename.c_str(), output, false))
-        return false;
-    }
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  protected:
   const Parser& parser_;
@@ -344,121 +304,35 @@ class GoGRPCGenerator : public flatbuffers::BaseGenerator {
 
 bool GenerateGoGRPC(const Parser& parser, const std::string& path,
                     const std::string& file_name) {
-  int nservices = 0;
-  for (auto it = parser.services_.vec.begin(); it != parser.services_.vec.end();
-       ++it) {
-    if (!(*it)->generated) nservices++;
-  }
-  if (!nservices) return true;
-  return GoGRPCGenerator(parser, path, file_name).generate();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 bool GenerateCppGRPC(const Parser& parser, const std::string& path,
                      const std::string& file_name) {
-  const auto& opts = parser.opts;
-  int nservices = 0;
-  for (auto it = parser.services_.vec.begin(); it != parser.services_.vec.end();
-       ++it) {
-    if (!(*it)->generated) nservices++;
-  }
-  if (!nservices) return true;
-
-  std::string suffix = "";
-  suffix += opts.filename_suffix.empty() ? "_generated" : opts.filename_suffix;
-  suffix += ".";
-  suffix += opts.filename_extension.empty() ? "h" : opts.filename_extension;
-
-  grpc_cpp_generator::Parameters generator_parameters;
-  // TODO(wvo): make the other parameters in this struct configurable.
-  generator_parameters.use_system_headers = opts.grpc_use_system_headers;
-  generator_parameters.message_header_extension = suffix;
-  generator_parameters.service_header_extension =
-      ".grpc" + opts.grpc_filename_suffix + ".h";
-  generator_parameters.grpc_search_path = opts.grpc_search_path;
-  generator_parameters.generate_callback_api = opts.grpc_callback_api;
-  std::string filename = flatbuffers::StripExtension(parser.file_being_parsed_);
-  if (!opts.keep_prefix) {
-    filename = flatbuffers::StripPath(filename);
-  }
-  FlatBufFile fbfile(parser, filename, FlatBufFile::kLanguageCpp);
-
-  std::string header_code =
-      grpc_cpp_generator::GetHeaderPrologue(&fbfile, generator_parameters) +
-      grpc_cpp_generator::GetHeaderIncludes(&fbfile, generator_parameters) +
-      grpc_cpp_generator::GetHeaderServices(&fbfile, generator_parameters) +
-      grpc_cpp_generator::GetHeaderEpilogue(&fbfile, generator_parameters);
-
-  std::string source_code =
-      grpc_cpp_generator::GetSourcePrologue(&fbfile, generator_parameters) +
-      grpc_cpp_generator::GetSourceIncludes(&fbfile, generator_parameters) +
-      grpc_cpp_generator::GetSourceServices(&fbfile, generator_parameters) +
-      grpc_cpp_generator::GetSourceEpilogue(&fbfile, generator_parameters);
-
-  return parser.opts.file_saver->SaveFile(
-             (path + file_name + ".grpc" + opts.grpc_filename_suffix + ".h")
-                 .c_str(),
-             header_code, false) &&
-         parser.opts.file_saver->SaveFile(
-             (path + file_name + ".grpc" + opts.grpc_filename_suffix + ".cc")
-                 .c_str(),
-             source_code, false);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 class JavaGRPCGenerator : public flatbuffers::BaseGenerator {
  public:
   JavaGRPCGenerator(const Parser& parser, const std::string& path,
                     const std::string& file_name)
-      : BaseGenerator(parser, path, file_name, "", "." /*separator*/, "java") {}
+      : BaseGenerator(parser, path, file_name, "", "." /*separator*/, "java") {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool generate() {
-    FlatBufFile file(parser_, file_name_, FlatBufFile::kLanguageJava);
-    grpc_java_generator::Parameters p;
-    for (int i = 0; i < file.service_count(); i++) {
-      auto service = file.service(i);
-      const Definition* def = parser_.services_.vec[i];
-      p.package_name =
-          def->defined_namespace->GetFullyQualifiedName("");  // file.package();
-      std::string output =
-          grpc_java_generator::GenerateServiceSource(&file, service.get(), &p);
-      std::string filename =
-          NamespaceDir(*def->defined_namespace) + def->name + "Grpc.java";
-      if (!parser_.opts.file_saver->SaveFile(filename.c_str(), output, false))
-        return false;
-    }
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 bool GenerateJavaGRPC(const Parser& parser, const std::string& path,
                       const std::string& file_name) {
-  int nservices = 0;
-  for (auto it = parser.services_.vec.begin(); it != parser.services_.vec.end();
-       ++it) {
-    if (!(*it)->generated) nservices++;
-  }
-  if (!nservices) return true;
-  return JavaGRPCGenerator(parser, path, file_name).generate();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 bool GeneratePythonGRPC(const Parser& parser, const std::string& path,
                         const std::string& /*file_name*/) {
-  int nservices = 0;
-  for (auto it = parser.services_.vec.begin(); it != parser.services_.vec.end();
-       ++it) {
-    if (!(*it)->generated) nservices++;
-  }
-  if (!nservices) return true;
-
-  flatbuffers::python::Version version{parser.opts.python_version};
-  if (!version.IsValid()) return false;
-
-  if (!flatbuffers::python::grpc::Generate(parser, path, version)) {
-    return false;
-  }
-  if (parser.opts.python_typing) {
-    return flatbuffers::python::grpc::GenerateStub(parser, path, version);
-  }
-  return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 class SwiftGRPCGenerator : public flatbuffers::BaseGenerator {
@@ -468,38 +342,23 @@ class SwiftGRPCGenerator : public flatbuffers::BaseGenerator {
  public:
   SwiftGRPCGenerator(const Parser& parser, const std::string& path,
                      const std::string& filename)
-      : BaseGenerator(parser, path, filename, "", "" /*Unused*/, "swift") {}
+      : BaseGenerator(parser, path, filename, "", "" /*Unused*/, "swift") {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool generate() {
-    code_.Clear();
-    code_ += "// Generated GRPC code for FlatBuffers swift!";
-    code_ += grpc_swift_generator::GenerateHeader();
-    FlatBufFile file(parser_, file_name_, FlatBufFile::kLanguageSwift);
-    for (int i = 0; i < file.service_count(); i++) {
-      auto service = file.service(i);
-      code_ += grpc_swift_generator::Generate(&file, service.get());
-    }
-    const auto final_code = code_.ToString();
-    const auto filename = GeneratedFileName(path_, file_name_);
-    return parser_.opts.file_saver->SaveFile(filename.c_str(), final_code,
-                                             false);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static std::string GeneratedFileName(const std::string& path,
                                        const std::string& file_name) {
-    return path + file_name + ".grpc.swift";
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 bool GenerateSwiftGRPC(const Parser& parser, const std::string& path,
                        const std::string& file_name) {
-  int nservices = 0;
-  for (auto it = parser.services_.vec.begin(); it != parser.services_.vec.end();
-       ++it) {
-    if (!(*it)->generated) nservices++;
-  }
-  if (!nservices) return true;
-  return SwiftGRPCGenerator(parser, path, file_name).generate();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 class TSGRPCGenerator : public flatbuffers::BaseGenerator {
@@ -509,48 +368,24 @@ class TSGRPCGenerator : public flatbuffers::BaseGenerator {
  public:
   TSGRPCGenerator(const Parser& parser, const std::string& path,
                   const std::string& filename)
-      : BaseGenerator(parser, path, filename, "", "" /*Unused*/, "ts") {}
+      : BaseGenerator(parser, path, filename, "", "" /*Unused*/, "ts") {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool generate() {
-    code_.Clear();
-    FlatBufFile file(parser_, file_name_, FlatBufFile::kLanguageTS);
-
-    for (int i = 0; i < file.service_count(); i++) {
-      auto service = file.service(i);
-      code_ += grpc_ts_generator::Generate(&file, service.get(), file_name_);
-      const auto ts_name = GeneratedFileName(path_, file_name_);
-      if (!parser_.opts.file_saver->SaveFile(ts_name.c_str(), code_.ToString(),
-                                             false))
-        return false;
-
-      code_.Clear();
-      code_ += grpc_ts_generator::GenerateInterface(&file, service.get(),
-                                                    file_name_);
-      const auto ts_interface_name = GeneratedFileName(path_, file_name_, true);
-      if (!parser_.opts.file_saver->SaveFile(ts_interface_name.c_str(),
-                                             code_.ToString(), false))
-        return false;
-    }
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   static std::string GeneratedFileName(const std::string& path,
                                        const std::string& file_name,
                                        const bool is_interface = false) {
-    if (is_interface) return path + file_name + "_grpc.d.ts";
-    return path + file_name + "_grpc.js";
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 bool GenerateTSGRPC(const Parser& parser, const std::string& path,
                     const std::string& file_name) {
-  int nservices = 0;
-  for (auto it = parser.services_.vec.begin(); it != parser.services_.vec.end();
-       ++it) {
-    if (!(*it)->generated) nservices++;
-  }
-  if (!nservices) return true;
-  return TSGRPCGenerator(parser, path, file_name).generate();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

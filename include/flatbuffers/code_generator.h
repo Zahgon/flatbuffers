@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2023 Google Inc. All rights reserved.
  *
@@ -54,11 +56,8 @@ class CodeGenerator {
   virtual Status GenerateCodeString(const Parser& parser,
                                     const std::string& filename,
                                     std::string& output) {
-    (void)parser;
-    (void)filename;
-    (void)output;
-    return Status::NOT_IMPLEMENTED;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Generate code from the provided `buffer` of given `length`. The buffer is a
   // serialized reflection.fbs.

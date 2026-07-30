@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef FLATBUFFERS_INCLUDE_CODEGEN_NAMER_H_
 #define FLATBUFFERS_INCLUDE_CODEGEN_NAMER_H_
 
@@ -13,7 +15,7 @@ enum class SkipFile {
   SuffixAndExtension = 3,
 };
 inline SkipFile operator&(SkipFile a, SkipFile b) {
-  return static_cast<SkipFile>(static_cast<int>(a) & static_cast<int>(b));
+    __builtin_trap() /* STUB: not implemented */;
 }
 // Options for Namer::Directories
 enum class SkipDir {
@@ -25,7 +27,7 @@ enum class SkipDir {
   OutputPathAndTrailingPathSeparator = 3,
 };
 inline SkipDir operator&(SkipDir a, SkipDir b) {
-  return static_cast<SkipDir>(static_cast<int>(a) & static_cast<int>(b));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // `Namer` applies style configuration to symbols in generated code. It manages
@@ -114,80 +116,72 @@ class Namer {
     std::string filename_extension;
   };
   Namer(Config config, std::set<std::string> keywords)
-      : config_(config), keywords_(std::move(keywords)) {}
+      : config_(config), keywords_(std::move(keywords)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual ~Namer() {}
 
   template <typename T>
   std::string Method(const T& s) const {
-    return Method(s.name);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Method(const std::string& pre, const std::string& mid,
                              const std::string& suf) const {
-    return Format(pre + "_" + mid + "_" + suf, config_.methods);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   virtual std::string Method(const std::string& pre,
                              const std::string& suf) const {
-    return Format(pre + "_" + suf, config_.methods);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   virtual std::string Method(const std::string& s) const {
-    return Format(s, config_.methods);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Constant(const std::string& s) const {
-    return Format(s, config_.constants);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Function(const std::string& s) const {
-    return Format(s, config_.functions);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Variable(const std::string& s) const {
-    return Format(s, config_.variables);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   std::string Variable(const std::string& p, const T& s) const {
-    return Format(p + "_" + s.name, config_.variables);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   virtual std::string Variable(const std::string& p,
                                const std::string& s) const {
-    return Format(p + "_" + s, config_.variables);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Namespace(const std::string& s) const {
-    return Format(s, config_.namespaces);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Namespace(const std::vector<std::string>& ns) const {
-    std::string result;
-    for (auto it = ns.begin(); it != ns.end(); it++) {
-      if (it != ns.begin()) result += config_.namespace_seperator;
-      result += Namespace(*it);
-    }
-    return result;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string NamespacedType(const std::vector<std::string>& ns,
                                      const std::string& s) const {
-    return (ns.empty() ? "" : (Namespace(ns) + config_.namespace_seperator)) +
-           Type(s);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Returns `filename` with the right casing, suffix, and extension.
   virtual std::string File(const std::string& filename,
                            SkipFile skips = SkipFile::None) const {
-    const bool skip_suffix = (skips & SkipFile::Suffix) != SkipFile::None;
-    const bool skip_ext = (skips & SkipFile::Extension) != SkipFile::None;
-    return ConvertCase(filename, config_.filenames, Case::kUpperCamel) +
-           (skip_suffix ? "" : config_.filename_suffix) +
-           (skip_ext ? "" : config_.filename_extension);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   template <typename T>
   std::string File(const T& f, SkipFile skips = SkipFile::None) const {
-    return File(f.name, skips);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Formats `directories` prefixed with the output_path and joined with the
   // right seperator. Output path prefixing and the trailing separator may be
@@ -199,61 +193,39 @@ class Namer {
   virtual std::string Directories(const std::vector<std::string>& directories,
                                   SkipDir skips = SkipDir::None,
                                   Case input_case = Case::kUpperCamel) const {
-    const bool skip_output_path =
-        (skips & SkipDir::OutputPath) != SkipDir::None;
-    const bool skip_trailing_seperator =
-        (skips & SkipDir::TrailingPathSeperator) != SkipDir::None;
-    std::string result = skip_output_path ? "" : config_.output_path;
-    for (auto d = directories.begin(); d != directories.end(); d++) {
-      result += ConvertCase(*d, config_.directories, input_case);
-      result.push_back(kPathSeparator);
-    }
-    if (skip_trailing_seperator && !result.empty()) result.pop_back();
-    return result;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string NormalizeKeywordCase(const std::string& name) const {
-    if (config_.keywords_casing == Config::KeywordsCasing::CaseInsensitive) {
-      return ConvertCase(name, Case::kAllLower);
-    } else {
-      return name;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string EscapeKeyword(const std::string& name) const {
-    if (keywords_.find(NormalizeKeywordCase(name)) == keywords_.end()) {
-      return name;
-    } else {
-      return config_.keyword_prefix + name + config_.keyword_suffix;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Type(const std::string& s) const {
-    return Format(s, config_.types);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   virtual std::string Type(const std::string& t, const std::string& s) const {
-    return Format(t + "_" + s, config_.types);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string ObjectType(const std::string& s) const {
-    return config_.object_prefix + Type(s) + config_.object_suffix;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Field(const std::string& s) const {
-    return Format(s, config_.fields);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Variant(const std::string& s) const {
-    return Format(s, config_.variants);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Format(const std::string& s, Case casing) const {
-    if (config_.escape_keywords == Config::Escape::BeforeConvertingCase) {
-      return ConvertCase(EscapeKeyword(s), casing, Case::kLowerCamel);
-    } else {
-      return EscapeKeyword(ConvertCase(s, casing, Case::kLowerCamel));
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Denamespaces a string (e.g. The.Quick.Brown.Fox) by returning the last part
   // after the `delimiter` (Fox) and placing the rest in `namespace_prefix`
@@ -261,21 +233,14 @@ class Namer {
   virtual std::string Denamespace(const std::string& s,
                                   std::string& namespace_prefix,
                                   const char delimiter = '.') const {
-    const size_t pos = s.find_last_of(delimiter);
-    if (pos == std::string::npos) {
-      namespace_prefix = "";
-      return s;
-    }
-    namespace_prefix = s.substr(0, pos);
-    return s.substr(pos + 1);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Same as above, but disregards the prefix.
   virtual std::string Denamespace(const std::string& s,
                                   const char delimiter = '.') const {
-    std::string prefix;
-    return Denamespace(s, prefix, delimiter);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   const Config config_;
   const std::set<std::string> keywords_;

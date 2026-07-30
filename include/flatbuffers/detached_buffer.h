@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -34,7 +36,9 @@ class DetachedBuffer {
         buf_(nullptr),
         reserved_(0),
         cur_(nullptr),
-        size_(0) {}
+        size_(0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   DetachedBuffer(Allocator* allocator, bool own_allocator, uint8_t* buf,
                  size_t reserved, uint8_t* cur, size_t sz)
@@ -43,7 +47,9 @@ class DetachedBuffer {
         buf_(buf),
         reserved_(reserved),
         cur_(cur),
-        size_(sz) {}
+        size_(sz) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   DetachedBuffer(DetachedBuffer&& other) noexcept
       : allocator_(other.allocator_),
@@ -56,34 +62,35 @@ class DetachedBuffer {
   }
 
   DetachedBuffer& operator=(DetachedBuffer&& other) noexcept {
-    if (this == &other) return *this;
-
-    destroy();
-
-    allocator_ = other.allocator_;
-    own_allocator_ = other.own_allocator_;
-    buf_ = other.buf_;
-    reserved_ = other.reserved_;
-    cur_ = other.cur_;
-    size_ = other.size_;
-
-    other.reset();
-
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~DetachedBuffer() { destroy(); }
 
-  const uint8_t* data() const { return cur_; }
+  const uint8_t* data() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  uint8_t* data() { return cur_; }
+  uint8_t* data() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  size_t size() const { return size_; }
+  size_t size() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  uint8_t* begin() { return data(); }
-  const uint8_t* begin() const { return data(); }
-  uint8_t* end() { return data() + size(); }
-  const uint8_t* end() const { return data() + size(); }
+  uint8_t* begin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  const uint8_t* begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  uint8_t* end() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  const uint8_t* end() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // These may change access mode, leave these at end of public section
   FLATBUFFERS_DELETE_FUNC(DetachedBuffer(const DetachedBuffer& other));
@@ -99,21 +106,12 @@ class DetachedBuffer {
   size_t size_;
 
   inline void destroy() {
-    if (buf_) Deallocate(allocator_, buf_, reserved_);
-    if (own_allocator_ && allocator_) {
-      delete allocator_;
-    }
-    reset();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   inline void reset() {
-    allocator_ = nullptr;
-    own_allocator_ = false;
-    buf_ = nullptr;
-    reserved_ = 0;
-    cur_ = nullptr;
-    size_ = 0;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 }  // namespace flatbuffers

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2023 Google Inc. All rights reserved.
  *
@@ -23,22 +25,11 @@ namespace flatbuffers {
 
 bool FileNameSaver::SaveFile(const char* name, const char* buf, size_t len,
                              bool binary) {
-  (void)buf;
-  (void)len;
-  (void)binary;
-
-  std::ignore = file_names_.insert(name);
-
-  // we want to simulate always successful save
-  return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 void FileNameSaver::Finish() {
-  for (const auto& file_name : file_names_) {
-    // Just print the file names to standard output.
-    // No actual file is created.
-    std::cout << file_name << "\n";
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2022 Google Inc. All rights reserved.
  *
@@ -27,9 +29,7 @@ template <bool B>
 inline bool VerifyNestedFlexBuffer(
     const flatbuffers::Vector<uint8_t>* const nested,
     flatbuffers::VerifierTemplate<B>& verifier) {
-  if (!nested) return true;
-  return verifier.Check(flexbuffers::VerifyBuffer(
-      nested->data(), nested->size(), verifier.GetFlexReuseTracker()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flexbuffers

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2017 Google Inc. All rights reserved.
  *
@@ -31,88 +33,43 @@ class Registry {
   // Call this for all schemas that may be in use. The identifier has
   // a function in the generated code, e.g. MonsterIdentifier().
   void Register(const char* file_identifier, const char* schema_path) {
-    Schema schema;
-    schema.path_ = schema_path;
-    schemas_[file_identifier] = schema;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Generate text from an arbitrary FlatBuffer by looking up its
   // file_identifier in the registry.
   bool FlatBufferToText(const uint8_t* flatbuf, size_t len, std::string* dest) {
-    // Get the identifier out of the buffer.
-    // If the buffer is truncated, exit.
-    if (len < sizeof(uoffset_t) + kFileIdentifierLength) {
-      lasterror_ = "buffer truncated";
-      return false;
-    }
-    std::string ident(
-        reinterpret_cast<const char*>(flatbuf) + sizeof(uoffset_t),
-        kFileIdentifierLength);
-    // Load and parse the schema.
-    Parser parser;
-    if (!LoadSchema(ident, &parser)) return false;
-    // Now we're ready to generate text.
-    auto err = GenText(parser, flatbuf, dest);
-    if (err) {
-      lasterror_ =
-          "unable to generate text for FlatBuffer binary: " + std::string(err);
-      return false;
-    }
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Converts a binary buffer to text using one of the schemas in the registry,
   // use the file_identifier to indicate which.
   // If DetachedBuffer::data() is null then parsing failed.
   DetachedBuffer TextToFlatBuffer(const char* text,
                                   const char* file_identifier) {
-    // Load and parse the schema.
-    Parser parser;
-    if (!LoadSchema(file_identifier, &parser)) return DetachedBuffer();
-    // Parse the text.
-    if (!parser.Parse(text)) {
-      lasterror_ = parser.error_;
-      return DetachedBuffer();
-    }
-    // We have a valid FlatBuffer. Detach it from the builder and return.
-    return parser.builder_.Release();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Modify any parsing / output options used by the other functions.
-  void SetOptions(const IDLOptions& opts) { opts_ = opts; }
+  void SetOptions(const IDLOptions& opts) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // If schemas used contain include statements, call this function for every
   // directory the parser should search them for.
-  void AddIncludeDirectory(const char* path) { include_paths_.push_back(path); }
+  void AddIncludeDirectory(const char* path) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Returns a human readable error if any of the above functions fail.
-  const std::string& GetLastError() { return lasterror_; }
+  const std::string& GetLastError() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   bool LoadSchema(const std::string& ident, Parser* parser) {
-    // Find the schema, if not, exit.
-    auto it = schemas_.find(ident);
-    if (it == schemas_.end()) {
-      // Don't attach the identifier, since it may not be human readable.
-      lasterror_ = "identifier for this buffer not in the registry";
-      return false;
-    }
-    auto& schema = it->second;
-    // Load the schema from disk. If not, exit.
-    std::string schematext;
-    if (!LoadFile(schema.path_.c_str(), false, &schematext)) {
-      lasterror_ = "could not load schema: " + schema.path_;
-      return false;
-    }
-    // Parse schema.
-    parser->opts = opts_;
-    if (!parser->Parse(schematext.c_str(), include_paths_.data(),
-                       schema.path_.c_str())) {
-      lasterror_ = parser->error_;
-      return false;
-    }
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   struct Schema {
     std::string path_;

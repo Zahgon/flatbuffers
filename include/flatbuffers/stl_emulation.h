@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2017 Google Inc. All rights reserved.
  *
@@ -320,14 +322,28 @@ namespace internal {
       using _Unchecked_type = pointer;
     #endif // _MSC_VER
 
-    SpanIterator(pointer ptr) : ptr_(ptr) {}
-    reference operator*() const { return *ptr_; }
-    pointer operator->() { return ptr_; }
-    SpanIterator& operator++() { ptr_++; return *this; }
-    SpanIterator  operator++(int) { auto tmp = *this; ++(*this); return tmp; }
+    SpanIterator(pointer ptr) : ptr_(ptr) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    reference operator*() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    pointer operator->() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    SpanIterator& operator++() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    SpanIterator  operator++(int) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-    friend bool operator== (const SpanIterator& lhs, const SpanIterator& rhs) { return lhs.ptr_ == rhs.ptr_; }
-    friend bool operator!= (const SpanIterator& lhs, const SpanIterator& rhs) { return lhs.ptr_ != rhs.ptr_; }
+    friend bool operator== (const SpanIterator& lhs, const SpanIterator& rhs) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    friend bool operator!= (const SpanIterator& lhs, const SpanIterator& rhs) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
    private:
     pointer ptr_;
@@ -374,8 +390,12 @@ class span FLATBUFFERS_FINAL_CLASS {
   #if !defined(FLATBUFFERS_SPAN_MINIMAL)
     using Iterator = internal::SpanIterator<T>;
 
-    Iterator begin() const { return Iterator(data()); }
-    Iterator end() const   { return Iterator(data() + size()); }
+    Iterator begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    Iterator end() const   {
+    __builtin_trap() /* STUB: not implemented */;
+}
   #endif
 
   // Returns a reference to the idx-th element of the sequence.
@@ -385,7 +405,9 @@ class span FLATBUFFERS_FINAL_CLASS {
   }
 
   FLATBUFFERS_CONSTEXPR_CPP11 span(const span &other) FLATBUFFERS_NOEXCEPT
-      : data_(other.data_), count_(other.count_) {}
+      : data_(other.data_), count_(other.count_) {
+    
+}
 
   FLATBUFFERS_CONSTEXPR_CPP14 span &operator=(const span &other)
       FLATBUFFERS_NOEXCEPT {
@@ -404,8 +426,8 @@ class span FLATBUFFERS_FINAL_CLASS {
   explicit span(pointer first, size_type count) FLATBUFFERS_NOEXCEPT
     : data_ (Extent == dynamic_extent ? first : (Extent == count ? first : nullptr)),
       count_(Extent == dynamic_extent ? count : (Extent == count ? Extent : 0)) {
-      // Make span empty if the count argument is incompatible with span<T,N>.
-  }
+    
+}
 
   // Exclude this code if MSVC2010 is active. The MSVC2010 isn't C++11
   // compliant, it doesn't support default template arguments for functions.
@@ -424,8 +446,8 @@ class span FLATBUFFERS_FINAL_CLASS {
     typename internal::is_span_convertible<element_type, Extent, element_type, (N - N)>::type = 0>
   FLATBUFFERS_CONSTEXPR_CPP11 span() FLATBUFFERS_NOEXCEPT : data_(nullptr),
                                                             count_(0) {
-    static_assert(extent == 0 || extent == dynamic_extent, "invalid span");
-  }
+    
+}
 
   // Constructs a span that is a view over the array arr; the resulting span
   // has size() == N and data() == std::data(arr). These overloads only
@@ -436,12 +458,16 @@ class span FLATBUFFERS_FINAL_CLASS {
   template<std::size_t N,
     typename internal::is_span_convertible<element_type, Extent, element_type, N>::type = 0>
   FLATBUFFERS_CONSTEXPR_CPP11 span(element_type (&arr)[N]) FLATBUFFERS_NOEXCEPT
-      : data_(arr), count_(N) {}
+      : data_(arr), count_(N) {
+    
+}
 
   template<class U, std::size_t N,
     typename internal::is_span_convertible<element_type, Extent, U, N>::type = 0>
   FLATBUFFERS_CONSTEXPR_CPP11 span(std::array<U, N> &arr) FLATBUFFERS_NOEXCEPT
-     : data_(arr.data()), count_(N) {}
+     : data_(arr.data()), count_(N) {
+    
+}
 
   //template<class U, std::size_t N,
   //  int = 0>
@@ -451,7 +477,9 @@ class span FLATBUFFERS_FINAL_CLASS {
   template<class U, std::size_t N,
     typename internal::is_span_convertible<element_type, Extent, U, N>::type = 0>
   FLATBUFFERS_CONSTEXPR_CPP11 span(const std::array<U, N> &arr) FLATBUFFERS_NOEXCEPT
-    : data_(arr.data()), count_(N) {}
+    : data_(arr.data()), count_(N) {
+    
+}
 
   // Converting constructor from another span s;
   // the resulting span has size() == s.size() and data() == s.data().
@@ -462,7 +490,8 @@ class span FLATBUFFERS_FINAL_CLASS {
     typename internal::is_span_convertible<element_type, Extent, U, N>::type = 0>
   FLATBUFFERS_CONSTEXPR_CPP11 span(const flatbuffers::span<U, N> &s) FLATBUFFERS_NOEXCEPT
       : span(s.data(), s.size()) {
-  }
+    
+}
 
   #endif  // !defined(FLATBUFFERS_SPAN_MINIMAL)
 

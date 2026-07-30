@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -29,16 +31,20 @@ class Struct FLATBUFFERS_FINAL_CLASS {
  public:
   template <typename T>
   T GetField(uoffset_t o) const {
-    return ReadScalar<T>(&data_[o]);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   T GetStruct(uoffset_t o) const {
-    return reinterpret_cast<T>(&data_[o]);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const uint8_t* GetAddressOf(uoffset_t o) const { return &data_[o]; }
-  uint8_t* GetAddressOf(uoffset_t o) { return &data_[o]; }
+  const uint8_t* GetAddressOf(uoffset_t o) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  uint8_t* GetAddressOf(uoffset_t o) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   // private constructor & copy constructor: you obtain instances of this

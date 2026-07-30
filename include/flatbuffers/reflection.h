@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2015 Google Inc. All rights reserved.
  *
@@ -82,74 +84,60 @@ constexpr size_t GetTypeSize(reflection::BaseType base_type) {
 // the field (or vector element) is a struct.
 inline size_t GetTypeSizeInline(reflection::BaseType base_type, int type_index,
                                 const reflection::Schema& schema) {
-  if (base_type == reflection::Obj &&
-      schema.objects()->Get(type_index)->is_struct()) {
-    return schema.objects()->Get(type_index)->bytesize();
-  } else {
-    return GetTypeSize(base_type);
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get the root, regardless of what type it is.
 inline Table* GetAnyRoot(uint8_t* const flatbuf) {
-  return GetMutableRoot<Table>(flatbuf);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline const Table* GetAnyRoot(const uint8_t* const flatbuf) {
-  return GetRoot<Table>(flatbuf);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline Table* GetAnySizePrefixedRoot(uint8_t* const flatbuf) {
-  return GetMutableSizePrefixedRoot<Table>(flatbuf);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline const Table* GetAnySizePrefixedRoot(const uint8_t* const flatbuf) {
-  return GetSizePrefixedRoot<Table>(flatbuf);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field's default, if you know it's an integer, and its exact type.
 template <typename T>
 T GetFieldDefaultI(const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(sizeof(T) == GetTypeSize(field.type()->base_type()));
-  return static_cast<T>(field.default_integer());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field's default, if you know it's floating point and its exact type.
 template <typename T>
 T GetFieldDefaultF(const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(sizeof(T) == GetTypeSize(field.type()->base_type()));
-  return static_cast<T>(field.default_real());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field, if you know it's an integer, and its exact type.
 template <typename T>
 T GetFieldI(const Table& table, const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(sizeof(T) == GetTypeSize(field.type()->base_type()));
-  return table.GetField<T>(field.offset(),
-                           static_cast<T>(field.default_integer()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field, if you know it's floating point and its exact type.
 template <typename T>
 T GetFieldF(const Table& table, const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(sizeof(T) == GetTypeSize(field.type()->base_type()));
-  return table.GetField<T>(field.offset(),
-                           static_cast<T>(field.default_real()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field, if you know it's a string.
 inline const String* GetFieldS(const Table& table,
                                const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(field.type()->base_type() == reflection::String);
-  return table.GetPointer<const String*>(field.offset());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field, if you know it's a vector.
 template <typename T>
 Vector<T>* GetFieldV(const Table& table, const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(field.type()->base_type() == reflection::Vector &&
-                     sizeof(T) == GetTypeSize(field.type()->element()));
-  return table.GetPointer<Vector<T>*>(field.offset());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field, if you know it's a vector, generically.
@@ -157,30 +145,24 @@ Vector<T>* GetFieldV(const Table& table, const reflection::Field& field) {
 // field.type()->element() in any of GetAnyVectorElemI below etc.
 inline VectorOfAny* GetFieldAnyV(const Table& table,
                                  const reflection::Field& field) {
-  return table.GetPointer<VectorOfAny*>(field.offset());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field, if you know it's a table.
 inline Table* GetFieldT(const Table& table, const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(field.type()->base_type() == reflection::Obj ||
-                     field.type()->base_type() == reflection::Union);
-  return table.GetPointer<Table*>(field.offset());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a field, if you know it's a struct.
 inline const Struct* GetFieldStruct(const Table& table,
                                     const reflection::Field& field) {
-  // TODO: This does NOT check if the field is a table or struct, but we'd need
-  // access to the schema to check the is_struct flag.
-  FLATBUFFERS_ASSERT(field.type()->base_type() == reflection::Obj);
-  return table.GetStruct<const Struct*>(field.offset());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a structure's field, if you know it's a struct.
 inline const Struct* GetFieldStruct(const Struct& structure,
                                     const reflection::Field& field) {
-  FLATBUFFERS_ASSERT(field.type()->base_type() == reflection::Obj);
-  return structure.GetStruct<const Struct*>(field.offset());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Raw helper functions used below: get any value in memory as a 64bit int, a
@@ -199,16 +181,12 @@ std::string GetAnyValueS(reflection::BaseType type, const uint8_t* data,
 // Get any table field as a 64bit int, regardless of what type it is.
 inline int64_t GetAnyFieldI(const Table& table,
                             const reflection::Field& field) {
-  auto field_ptr = table.GetAddressOf(field.offset());
-  return field_ptr ? GetAnyValueI(field.type()->base_type(), field_ptr)
-                   : field.default_integer();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any table field as a double, regardless of what type it is.
 inline double GetAnyFieldF(const Table& table, const reflection::Field& field) {
-  auto field_ptr = table.GetAddressOf(field.offset());
-  return field_ptr ? GetAnyValueF(field.type()->base_type(), field_ptr)
-                   : field.default_real();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any table field as a string, regardless of what type it is.
@@ -217,48 +195,41 @@ inline double GetAnyFieldF(const Table& table, const reflection::Field& field) {
 inline std::string GetAnyFieldS(const Table& table,
                                 const reflection::Field& field,
                                 const reflection::Schema* schema) {
-  auto field_ptr = table.GetAddressOf(field.offset());
-  return field_ptr ? GetAnyValueS(field.type()->base_type(), field_ptr, schema,
-                                  field.type()->index())
-                   : "";
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any struct field as a 64bit int, regardless of what type it is.
 inline int64_t GetAnyFieldI(const Struct& st, const reflection::Field& field) {
-  return GetAnyValueI(field.type()->base_type(),
-                      st.GetAddressOf(field.offset()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any struct field as a double, regardless of what type it is.
 inline double GetAnyFieldF(const Struct& st, const reflection::Field& field) {
-  return GetAnyValueF(field.type()->base_type(),
-                      st.GetAddressOf(field.offset()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any struct field as a string, regardless of what type it is.
 inline std::string GetAnyFieldS(const Struct& st,
                                 const reflection::Field& field) {
-  return GetAnyValueS(field.type()->base_type(),
-                      st.GetAddressOf(field.offset()), nullptr, -1);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any vector element as a 64bit int, regardless of what type it is.
 inline int64_t GetAnyVectorElemI(const VectorOfAny* vec,
                                  reflection::BaseType elem_type, size_t i) {
-  return GetAnyValueI(elem_type, vec->Data() + GetTypeSize(elem_type) * i);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any vector element as a double, regardless of what type it is.
 inline double GetAnyVectorElemF(const VectorOfAny* vec,
                                 reflection::BaseType elem_type, size_t i) {
-  return GetAnyValueF(elem_type, vec->Data() + GetTypeSize(elem_type) * i);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get any vector element as a string, regardless of what type it is.
 inline std::string GetAnyVectorElemS(const VectorOfAny* vec,
                                      reflection::BaseType elem_type, size_t i) {
-  return GetAnyValueS(elem_type, vec->Data() + GetTypeSize(elem_type) * i,
-                      nullptr, -1);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get a vector element that's a table/string/vector from a generic vector.
@@ -266,8 +237,7 @@ inline std::string GetAnyVectorElemS(const VectorOfAny* vec,
 // Warning: does no typechecking.
 template <typename T>
 T* GetAnyVectorElemPointer(const VectorOfAny* vec, size_t i) {
-  auto elem_ptr = vec->Data() + sizeof(uoffset_t) * i;
-  return reinterpret_cast<T*>(elem_ptr + ReadScalar<uoffset_t>(elem_ptr));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Get the inline-address of a vector element. Useful for Structs (pass Struct
@@ -278,19 +248,19 @@ T* GetAnyVectorElemPointer(const VectorOfAny* vec, size_t i) {
 template <typename T>
 T* GetAnyVectorElemAddressOf(const VectorOfAny* vec, size_t i,
                              size_t elem_size) {
-  return reinterpret_cast<T*>(vec->Data() + elem_size * i);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Similarly, for elements of tables.
 template <typename T>
 T* GetAnyFieldAddressOf(const Table& table, const reflection::Field& field) {
-  return reinterpret_cast<T*>(table.GetAddressOf(field.offset()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Similarly, for elements of structs.
 template <typename T>
 T* GetAnyFieldAddressOf(const Struct& st, const reflection::Field& field) {
-  return reinterpret_cast<T*>(st.GetAddressOf(field.offset()));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Loop over all the fields of the provided `object` and call `func` on each one
@@ -304,19 +274,7 @@ void ForAllFields(const reflection::Object* object, bool reverse,
 // Set any scalar field, if you know its exact type.
 template <typename T>
 bool SetField(Table* table, const reflection::Field& field, T val) {
-  reflection::BaseType type = field.type()->base_type();
-  if (!IsScalar(type)) {
-    return false;
-  }
-  FLATBUFFERS_ASSERT(sizeof(T) == GetTypeSize(type));
-  T def;
-  if (IsInteger(type)) {
-    def = GetFieldDefaultI<T>(field);
-  } else {
-    FLATBUFFERS_ASSERT(IsFloat(type));
-    def = GetFieldDefaultF<T>(field);
-  }
-  return table->SetField(field.offset(), val, def);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Raw helper functions used below: set any value in memory as a 64bit int, a
@@ -330,67 +288,55 @@ void SetAnyValueS(reflection::BaseType type, uint8_t* data, const char* val);
 // Set any table field as a 64bit int, regardless of type what it is.
 inline bool SetAnyFieldI(Table* table, const reflection::Field& field,
                          int64_t val) {
-  auto field_ptr = table->GetAddressOf(field.offset());
-  if (!field_ptr) return val == GetFieldDefaultI<int64_t>(field);
-  SetAnyValueI(field.type()->base_type(), field_ptr, val);
-  return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any table field as a double, regardless of what type it is.
 inline bool SetAnyFieldF(Table* table, const reflection::Field& field,
                          double val) {
-  auto field_ptr = table->GetAddressOf(field.offset());
-  if (!field_ptr) return val == GetFieldDefaultF<double>(field);
-  SetAnyValueF(field.type()->base_type(), field_ptr, val);
-  return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any table field as a string, regardless of what type it is.
 inline bool SetAnyFieldS(Table* table, const reflection::Field& field,
                          const char* val) {
-  auto field_ptr = table->GetAddressOf(field.offset());
-  if (!field_ptr) return false;
-  SetAnyValueS(field.type()->base_type(), field_ptr, val);
-  return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any struct field as a 64bit int, regardless of type what it is.
 inline void SetAnyFieldI(Struct* st, const reflection::Field& field,
                          int64_t val) {
-  SetAnyValueI(field.type()->base_type(), st->GetAddressOf(field.offset()),
-               val);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any struct field as a double, regardless of type what it is.
 inline void SetAnyFieldF(Struct* st, const reflection::Field& field,
                          double val) {
-  SetAnyValueF(field.type()->base_type(), st->GetAddressOf(field.offset()),
-               val);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any struct field as a string, regardless of type what it is.
 inline void SetAnyFieldS(Struct* st, const reflection::Field& field,
                          const char* val) {
-  SetAnyValueS(field.type()->base_type(), st->GetAddressOf(field.offset()),
-               val);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any vector element as a 64bit int, regardless of type what it is.
 inline void SetAnyVectorElemI(VectorOfAny* vec, reflection::BaseType elem_type,
                               size_t i, int64_t val) {
-  SetAnyValueI(elem_type, vec->Data() + GetTypeSize(elem_type) * i, val);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any vector element as a double, regardless of type what it is.
 inline void SetAnyVectorElemF(VectorOfAny* vec, reflection::BaseType elem_type,
                               size_t i, double val) {
-  SetAnyValueF(elem_type, vec->Data() + GetTypeSize(elem_type) * i, val);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Set any vector element as a string, regardless of type what it is.
 inline void SetAnyVectorElemS(VectorOfAny* vec, reflection::BaseType elem_type,
                               size_t i, const char* val) {
-  SetAnyValueS(elem_type, vec->Data() + GetTypeSize(elem_type) * i, val);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // ------------------------- RESIZING SETTERS -------------------------
@@ -403,13 +349,16 @@ class pointer_inside_vector {
   pointer_inside_vector(T* ptr, std::vector<U>& vec)
       : offset_(reinterpret_cast<uint8_t*>(ptr) -
                 reinterpret_cast<uint8_t*>(vec.data())),
-        vec_(vec) {}
+        vec_(vec) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   T* operator*() const {
-    return reinterpret_cast<T*>(reinterpret_cast<uint8_t*>(vec_.data()) +
-                                offset_);
-  }
-  T* operator->() const { return operator*(); }
+    __builtin_trap() /* STUB: not implemented */;
+}
+  T* operator->() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   size_t offset_;
@@ -419,7 +368,7 @@ class pointer_inside_vector {
 // Helper to create the above easily without specifying template args.
 template <typename T, typename U>
 pointer_inside_vector<T, U> piv(T* ptr, std::vector<U>& vec) {
-  return pointer_inside_vector<T, U>(ptr, vec);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 constexpr const char* UnionTypeFieldSuffix() { return "_type"; }
@@ -428,14 +377,7 @@ constexpr const char* UnionTypeFieldSuffix() { return "_type"; }
 inline const reflection::Object& GetUnionType(
     const reflection::Schema& schema, const reflection::Object& parent,
     const reflection::Field& unionfield, const Table& table) {
-  auto enumdef = schema.enums()->Get(unionfield.type()->index());
-  // TODO: this is clumsy and slow, but no other way to find it?
-  auto type_field = parent.fields()->LookupByKey(
-      (unionfield.name()->str() + UnionTypeFieldSuffix()).c_str());
-  FLATBUFFERS_ASSERT(type_field);
-  auto union_type = GetFieldI<uint8_t>(table, *type_field);
-  auto enumval = enumdef->values()->LookupByKey(union_type);
-  return *schema.objects()->Get(enumval->union_type()->index());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Changes the contents of a string inside a FlatBuffer. FlatBuffer must
@@ -461,20 +403,7 @@ template <typename T>
 void ResizeVector(const reflection::Schema& schema, uoffset_t newsize, T val,
                   const Vector<T>* vec, std::vector<uint8_t>* flatbuf,
                   const reflection::Object* root_table = nullptr) {
-  auto delta_elem = static_cast<int>(newsize) - static_cast<int>(vec->size());
-  auto newelems = ResizeAnyVector(
-      schema, newsize, reinterpret_cast<const VectorOfAny*>(vec), vec->size(),
-      static_cast<uoffset_t>(sizeof(T)), flatbuf, root_table);
-  // Set new elements to "val".
-  for (int i = 0; i < delta_elem; i++) {
-    auto loc = newelems + i * sizeof(T);
-    auto is_scalar = flatbuffers::is_scalar<T>::value;
-    if (is_scalar) {
-      WriteScalar(loc, val);
-    } else {  // struct
-      *reinterpret_cast<T*>(loc) = val;
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Adds any new data (in the form of a new FlatBuffer) to an existing
@@ -490,9 +419,7 @@ const uint8_t* AddFlatBuffer(std::vector<uint8_t>& flatbuf,
 
 inline bool SetFieldT(Table* table, const reflection::Field& field,
                       const uint8_t* val) {
-  FLATBUFFERS_ASSERT(sizeof(uoffset_t) ==
-                     GetTypeSize(field.type()->base_type()));
-  return table->SetPointer(field.offset(), val);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // ------------------------- COPYING -------------------------

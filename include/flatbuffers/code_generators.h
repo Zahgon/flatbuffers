@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2014 Google Inc. All rights reserved.
  *
@@ -40,25 +42,25 @@ namespace flatbuffers {
 class CodeWriter {
  public:
   CodeWriter(std::string pad = std::string())
-      : pad_(pad), cur_ident_lvl_(0), ignore_ident_(false) {}
+      : pad_(pad), cur_ident_lvl_(0), ignore_ident_(false) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Clears the current "written" code.
   void Clear() {
-    stream_.str("");
-    stream_.clear();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Associates a key with a value.  All subsequent calls to operator+=, where
   // the specified key is contained in {{ and }} delimiters will be replaced by
   // the given value.
   void SetValue(const std::string& key, const std::string& value) {
-    value_map_[key] = value;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::string GetValue(const std::string& key) const {
-    const auto it = value_map_.find(key);
-    return it == value_map_.end() ? "" : it->second;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Appends the given text to the generated code as well as a newline
   // character.  Any text within {{ and }} delimiters is replaced by values
@@ -67,16 +69,22 @@ class CodeWriter {
   void operator+=(std::string text);
 
   // Returns the current contents of the CodeWriter as a std::string.
-  std::string ToString() const { return stream_.str(); }
+  std::string ToString() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Increase ident level for writing code
-  void IncrementIdentLevel() { cur_ident_lvl_++; }
+  void IncrementIdentLevel() {
+    __builtin_trap() /* STUB: not implemented */;
+}
   // Decrease ident level for writing code
   void DecrementIdentLevel() {
-    if (cur_ident_lvl_) cur_ident_lvl_--;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  void SetPadding(const std::string& padding) { pad_ = padding; }
+  void SetPadding(const std::string& padding) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   std::map<std::string, std::string> value_map_;
@@ -110,7 +118,9 @@ class BaseGenerator {
         file_name_(file_name),
         qualifying_start_(qualifying_start),
         qualifying_separator_(qualifying_separator),
-        default_extension_(default_extension) {}
+        default_extension_(default_extension) {
+    __builtin_trap() /* STUB: not implemented */;
+}
   virtual ~BaseGenerator() {}
 
   // No copy/assign.
@@ -130,7 +140,9 @@ class BaseGenerator {
   // c++, java and csharp returns a different namespace from
   // the following default (no early exit, always fully qualify),
   // which works for js and php
-  virtual const Namespace* CurrentNameSpace() const { return nullptr; }
+  virtual const Namespace* CurrentNameSpace() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Ensure that a type is prefixed with its namespace even within
   // its own namespace to avoid conflict between generated method

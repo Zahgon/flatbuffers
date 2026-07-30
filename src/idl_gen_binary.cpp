@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2014 Google Inc. All rights reserved.
  *
@@ -35,95 +37,73 @@ namespace {
 
 static std::string BinaryFileName(const Parser& parser, const std::string& path,
                                   const std::string& file_name) {
-  auto ext = parser.file_extension_.length() ? parser.file_extension_ : "bin";
-  return path + file_name + "." + ext;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 static bool GenerateBinary(const Parser& parser, const std::string& path,
                            const std::string& file_name) {
-  if (parser.opts.use_flexbuffers) {
-    auto data_vec = parser.flex_builder_.GetBuffer();
-    auto data_ptr = reinterpret_cast<char*>(data(data_vec));
-    return !parser.flex_builder_.GetSize() ||
-           parser.opts.file_saver->SaveFile(
-               BinaryFileName(parser, path, file_name).c_str(), data_ptr,
-               parser.flex_builder_.GetSize(), true);
-  }
-  return !parser.builder_.GetSize() ||
-         parser.opts.file_saver->SaveFile(
-             BinaryFileName(parser, path, file_name).c_str(),
-             reinterpret_cast<char*>(parser.builder_.GetBufferPointer()),
-             parser.builder_.GetSize(), true);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 static std::string BinaryMakeRule(const Parser& parser, const std::string& path,
                                   const std::string& file_name) {
-  if (!parser.builder_.GetSize()) return "";
-  std::string filebase =
-      flatbuffers::StripPath(flatbuffers::StripExtension(file_name));
-  std::string make_rule =
-      BinaryFileName(parser, path, filebase) + ": " + file_name;
-  auto included_files =
-      parser.GetIncludedFilesRecursive(parser.root_struct_def_->file);
-  for (auto it = included_files.begin(); it != included_files.end(); ++it) {
-    make_rule += " " + *it;
-  }
-  return make_rule;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 class BinaryCodeGenerator : public CodeGenerator {
  public:
   Status GenerateCode(const Parser& parser, const std::string& path,
                       const std::string& filename) override {
-    if (!GenerateBinary(parser, path, filename)) {
-      return Status::ERROR;
-    }
-    return Status::OK;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Generate code from the provided `buffer` of given `length`. The buffer is a
   // serialized reflection.fbs.
   Status GenerateCode(const uint8_t*, int64_t, const CodeGenOptions&) override {
-    return Status::NOT_IMPLEMENTED;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Status GenerateMakeRule(const Parser& parser, const std::string& path,
                           const std::string& filename,
                           std::string& output) override {
-    output = BinaryMakeRule(parser, path, filename);
-    return Status::OK;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Status GenerateGrpcCode(const Parser& parser, const std::string& path,
                           const std::string& filename) override {
-    (void)parser;
-    (void)path;
-    (void)filename;
-    return Status::NOT_IMPLEMENTED;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Status GenerateRootFile(const Parser& parser,
                           const std::string& path) override {
-    (void)parser;
-    (void)path;
-    return Status::NOT_IMPLEMENTED;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  bool IsSchemaOnly() const override { return false; }
+  bool IsSchemaOnly() const override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  bool SupportsBfbsGeneration() const override { return false; }
+  bool SupportsBfbsGeneration() const override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  bool SupportsRootFileGeneration() const override { return false; }
+  bool SupportsRootFileGeneration() const override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  IDLOptions::Language Language() const override { return IDLOptions::kBinary; }
+  IDLOptions::Language Language() const override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  std::string LanguageName() const override { return "binary"; }
+  std::string LanguageName() const override {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 }  // namespace
 
 std::unique_ptr<CodeGenerator> NewBinaryCodeGenerator() {
-  return std::unique_ptr<BinaryCodeGenerator>(new BinaryCodeGenerator());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

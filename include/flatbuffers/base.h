@@ -1,3 +1,4 @@
+#include <stdexcept>
 #ifndef FLATBUFFERS_BASE_H_
 #define FLATBUFFERS_BASE_H_
 
@@ -358,8 +359,7 @@ typedef uintmax_t largest_scalar_t;
 static const size_t kFileIdentifierLength = 4;
 
 inline bool VerifyAlignmentRequirements(size_t align, size_t min_align = 1) {
-  return (min_align <= align) && (align <= (FLATBUFFERS_MAX_ALIGNMENT)) &&
-         (align & (align - 1)) == 0;  // must be power of 2
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #if defined(_MSC_VER)
@@ -368,44 +368,7 @@ inline bool VerifyAlignmentRequirements(size_t align, size_t min_align = 1) {
 #endif
 
 template<typename T> T EndianSwap(T t) {
-  #if defined(_MSC_VER)
-    #define FLATBUFFERS_BYTESWAP16 _byteswap_ushort
-    #define FLATBUFFERS_BYTESWAP32 _byteswap_ulong
-    #define FLATBUFFERS_BYTESWAP64 _byteswap_uint64
-  #elif defined(__ICCARM__)
-    #define FLATBUFFERS_BYTESWAP16 __REV16
-    #define FLATBUFFERS_BYTESWAP32 __REV
-    #define FLATBUFFERS_BYTESWAP64(x) \
-       ((__REV(static_cast<uint32_t>(x >> 32U))) | (static_cast<uint64_t>(__REV(static_cast<uint32_t>(x)))) << 32U)
-  #else
-    #if defined(__GNUC__) && __GNUC__ * 100 + __GNUC_MINOR__ < 408 && !defined(__clang__)
-      // __builtin_bswap16 was missing prior to GCC 4.8.
-      #define FLATBUFFERS_BYTESWAP16(x) \
-        static_cast<uint16_t>(__builtin_bswap32(static_cast<uint32_t>(x) << 16))
-    #else
-      #define FLATBUFFERS_BYTESWAP16 __builtin_bswap16
-    #endif
-    #define FLATBUFFERS_BYTESWAP32 __builtin_bswap32
-    #define FLATBUFFERS_BYTESWAP64 __builtin_bswap64
-  #endif
-  if (sizeof(T) == 1) {   // Compile-time if-then's.
-    return t;
-  } else if (sizeof(T) == 2) {
-    union { T t; uint16_t i; } u = { t };
-    u.i = FLATBUFFERS_BYTESWAP16(u.i);
-    return u.t;
-  } else if (sizeof(T) == 4) {
-    union { T t; uint32_t i; } u = { t };
-    u.i = FLATBUFFERS_BYTESWAP32(u.i);
-    return u.t;
-  } else if (sizeof(T) == 8) {
-    union { T t; uint64_t i; } u = { t };
-    u.i = FLATBUFFERS_BYTESWAP64(u.i);
-    return u.t;
-  } else {
-    FLATBUFFERS_ASSERT(0);
-    return t;
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #if defined(_MSC_VER)
@@ -414,18 +377,14 @@ template<typename T> T EndianSwap(T t) {
 
 
 template<typename T> T EndianScalar(T t) {
-  #if FLATBUFFERS_LITTLEENDIAN
-    return t;
-  #else
-    return EndianSwap(t);
-  #endif
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename T>
 // UBSAN: C++ aliasing type rules, see std::bit_cast<> for details.
 FLATBUFFERS_SUPPRESS_UBSAN("alignment")
 T ReadScalar(const void *p) {
-  return EndianScalar(*reinterpret_cast<const T *>(p));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // See https://github.com/google/flatbuffers/issues/5950
@@ -439,12 +398,12 @@ template<typename T>
 // UBSAN: C++ aliasing type rules, see std::bit_cast<> for details.
 FLATBUFFERS_SUPPRESS_UBSAN("alignment")
 void WriteScalar(void *p, T t) {
-  *reinterpret_cast<T *>(p) = EndianScalar(t);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename T> struct Offset;
 template<typename T> FLATBUFFERS_SUPPRESS_UBSAN("alignment") void WriteScalar(void *p, Offset<T> t) {
-  *reinterpret_cast<uoffset_t *>(p) = EndianScalar(t.o);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #if (FLATBUFFERS_GCC >= 100000) && (FLATBUFFERS_GCC < 110000)
@@ -456,7 +415,7 @@ template<typename T> FLATBUFFERS_SUPPRESS_UBSAN("alignment") void WriteScalar(vo
 // memory).
 FLATBUFFERS_SUPPRESS_UBSAN("unsigned-integer-overflow")
 inline size_t PaddingBytes(size_t buf_size, size_t scalar_size) {
-  return ((~buf_size) + 1) & (scalar_size - 1);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #if !defined(_MSC_VER)
@@ -466,7 +425,9 @@ inline size_t PaddingBytes(size_t buf_size, size_t scalar_size) {
 // Generic 'operator==' with conditional specialisations.
 // T e - new value of a scalar field.
 // T def - default of scalar (is known at compile-time).
-template<typename T> inline bool IsTheSameAs(T e, T def) { return e == def; }
+template<typename T> inline bool IsTheSameAs(T e, T def) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 #if !defined(_MSC_VER)
   #pragma GCC diagnostic pop
 #endif
@@ -490,13 +451,13 @@ template<> inline bool IsTheSameAs<double>(double e, double def) {
 // comparison is always true due to limited range of data type.
 template<typename T>
 inline bool IsOutRange(const T &v, const T &low, const T &high) {
-  return (v < low) || (high < v);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Check 'v' is in closed range [low; high].
 template<typename T>
 inline bool IsInRange(const T &v, const T &low, const T &high) {
-  return !IsOutRange(v, low, high);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef FLATBUFFERS_INCLUDE_CODEGEN_PYTHON_H_
 #define FLATBUFFERS_INCLUDE_CODEGEN_PYTHON_H_
 
@@ -76,7 +78,9 @@ struct Version {
 std::set<std::string> Keywords(const Version& version);
 
 struct Import {
-  bool IsLocal() const { return module == "."; }
+  bool IsLocal() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::string module;
   std::string name;

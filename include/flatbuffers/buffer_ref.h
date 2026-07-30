@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -29,20 +31,25 @@ struct BufferRefBase {};  // for std::is_base_of
 
 template <typename T>
 struct BufferRef : BufferRefBase {
-  BufferRef() : buf(nullptr), len(0), must_free(false) {}
+  BufferRef() : buf(nullptr), len(0), must_free(false) {
+    __builtin_trap() /* STUB: not implemented */;
+}
   BufferRef(uint8_t* _buf, uoffset_t _len)
-      : buf(_buf), len(_len), must_free(false) {}
+      : buf(_buf), len(_len), must_free(false) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~BufferRef() {
     if (must_free) free(buf);
   }
 
-  const T* GetRoot() const { return flatbuffers::GetRoot<T>(buf); }
+  const T* GetRoot() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool Verify() {
-    Verifier verifier(buf, len);
-    return verifier.VerifyBuffer<T>(nullptr);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   uint8_t* buf;
   uoffset_t len;

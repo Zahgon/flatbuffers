@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -52,7 +54,9 @@ class AnnotatedBinaryTextGenerator {
       : annotations_(std::move(annotations)),
         binary_(binary),
         binary_length_(binary_length),
-        options_(options) {}
+        options_(options) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Generate the annotated binary for the given `filename`. Returns true if the
   // annotated binary was successfully saved.

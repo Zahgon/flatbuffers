@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2017 Google Inc. All rights reserved.
  *
@@ -44,32 +46,20 @@ static const char* g_program_name = nullptr;
 
 static void Warn(const flatbuffers::FlatCompiler* flatc,
                  const std::string& warn, bool show_exe_name) {
-  (void)flatc;
-  if (show_exe_name) {
-    printf("%s: ", g_program_name);
-  }
-  fprintf(stderr, "\nwarning:\n  %s\n\n", warn.c_str());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 static void Error(const flatbuffers::FlatCompiler* flatc,
                   const std::string& err, bool usage, bool show_exe_name) {
-  if (show_exe_name) {
-    printf("%s: ", g_program_name);
-  }
-  if (usage && flatc) {
-    fprintf(stderr, "%s\n", flatc->GetShortUsageString(g_program_name).c_str());
-  }
-  fprintf(stderr, "\nerror:\n  %s\n\n", err.c_str());
-  exit(1);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 namespace flatbuffers {
 void LogCompilerWarn(const std::string& warn) {
-  Warn(static_cast<const flatbuffers::FlatCompiler*>(nullptr), warn, true);
+    __builtin_trap() /* STUB: not implemented */;
 }
 void LogCompilerError(const std::string& err) {
-  Error(static_cast<const flatbuffers::FlatCompiler*>(nullptr), err, false,
-        true);
+    __builtin_trap() /* STUB: not implemented */;
 }
 }  // namespace flatbuffers
 

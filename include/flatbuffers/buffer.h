@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -32,10 +34,18 @@ struct Offset {
   typedef uoffset_t offset_type;
 
   offset_type o;
-  Offset() : o(0) {}
-  Offset(const offset_type _o) : o(_o) {}
-  Offset<> Union() const { return o; }
-  bool IsNull() const { return !o; }
+  Offset() : o(0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  Offset(const offset_type _o) : o(_o) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  Offset<> Union() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  bool IsNull() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename T>
@@ -50,10 +60,18 @@ struct Offset64 {
   typedef uoffset64_t offset_type;
 
   offset_type o;
-  Offset64() : o(0) {}
-  Offset64(const offset_type offset) : o(offset) {}
-  Offset64<> Union() const { return o; }
-  bool IsNull() const { return !o; }
+  Offset64() : o(0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  Offset64(const offset_type offset) : o(offset) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  Offset64<> Union() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  bool IsNull() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename T>
@@ -66,11 +84,7 @@ static_assert(sizeof(Offset<>) == 4, "Offset has wrong size");
 static_assert(sizeof(Offset64<>) == 8, "Offset64 has wrong size");
 
 inline void EndianCheck() {
-  int endiantest = 1;
-  // If this fails, see FLATBUFFERS_LITTLEENDIAN above.
-  FLATBUFFERS_ASSERT(*reinterpret_cast<char*>(&endiantest) ==
-                     FLATBUFFERS_LITTLEENDIAN);
-  (void)endiantest;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T>
@@ -92,8 +106,7 @@ FLATBUFFERS_CONSTEXPR size_t AlignOf() {
 // return true if the first is less than the second.
 static inline bool StringLessThan(const char* a_data, uoffset_t a_size,
                                   const char* b_data, uoffset_t b_size) {
-  const auto cmp = memcmp(a_data, b_data, (std::min)(a_size, b_size));
-  return cmp == 0 ? a_size < b_size : cmp < 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // When we read serialized data from memory, in the case of most scalars,
@@ -111,12 +124,11 @@ struct IndirectHelper {
   static const size_t element_stride = sizeof(T);
 
   static return_type Read(const uint8_t* p, const size_t i) {
-    return EndianScalar((reinterpret_cast<const T*>(p))[i]);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   static mutable_return_type Read(uint8_t* p, const size_t i) {
-    return reinterpret_cast<mutable_return_type>(
-        Read(const_cast<const uint8_t*>(p), i));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 // For vector of Offsets.
@@ -184,40 +196,35 @@ struct IndirectHelper<
 /// vtable).
 inline const char* GetBufferIdentifier(const void* buf,
                                        bool size_prefixed = false) {
-  return reinterpret_cast<const char*>(buf) +
-         ((size_prefixed) ? 2 * sizeof(uoffset_t) : sizeof(uoffset_t));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Helper to see if the identifier in a buffer has the expected value.
 inline bool BufferHasIdentifier(const void* buf, const char* identifier,
                                 bool size_prefixed = false) {
-  return strncmp(GetBufferIdentifier(buf, size_prefixed), identifier,
-                 flatbuffers::kFileIdentifierLength) == 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /// @cond FLATBUFFERS_INTERNAL
 // Helpers to get a typed pointer to the root object contained in the buffer.
 template <typename T>
 T* GetMutableRoot(void* buf) {
-  if (!buf) return nullptr;
-  EndianCheck();
-  return reinterpret_cast<T*>(reinterpret_cast<uint8_t*>(buf) +
-                              EndianScalar(*reinterpret_cast<uoffset_t*>(buf)));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T, typename SizeT = uoffset_t>
 T* GetMutableSizePrefixedRoot(void* buf) {
-  return GetMutableRoot<T>(reinterpret_cast<uint8_t*>(buf) + sizeof(SizeT));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T>
 const T* GetRoot(const void* buf) {
-  return GetMutableRoot<T>(const_cast<void*>(buf));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T, typename SizeT = uoffset_t>
 const T* GetSizePrefixedRoot(const void* buf) {
-  return GetRoot<T>(reinterpret_cast<const uint8_t*>(buf) + sizeof(SizeT));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

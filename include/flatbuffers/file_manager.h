@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2023 Google Inc. All rights reserved.
  *
@@ -34,10 +36,12 @@ class FileSaver {
                         bool binary) = 0;
 
   bool SaveFile(const char* name, const std::string& buf, bool binary) {
-    return SaveFile(name, buf.c_str(), buf.size(), binary);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  virtual void Finish() {}
+  virtual void Finish() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   // Copying is not supported.

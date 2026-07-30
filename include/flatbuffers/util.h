@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2014 Google Inc. All rights reserved.
  *
@@ -42,26 +44,22 @@ namespace flatbuffers {
 // Fast checking that character lies in closed range: [a <= x <= b]
 // using one compare (conditional branch) operator.
 inline bool check_ascii_range(char x, char a, char b) {
-  FLATBUFFERS_ASSERT(a <= b);
-  // (Hacker's Delight): `a <= x <= b` <=> `(x-a) <={u} (b-a)`.
-  // The x, a, b will be promoted to int and subtracted without overflow.
-  return static_cast<unsigned int>(x - a) <= static_cast<unsigned int>(b - a);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Case-insensitive isalpha
 inline bool is_alpha(char c) {
-  // ASCII only: alpha to upper case => reset bit 0x20 (~0x20 = 0xDF).
-  return check_ascii_range(c & 0xDF, 'a' & 0xDF, 'z' & 0xDF);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Check for uppercase alpha
-inline bool is_alpha_upper(char c) { return check_ascii_range(c, 'A', 'Z'); }
+inline bool is_alpha_upper(char c) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 // Check (case-insensitive) that `c` is equal to alpha.
 inline bool is_alpha_char(char c, char alpha) {
-  FLATBUFFERS_ASSERT(is_alpha(alpha));
-  // ASCII only: alpha to upper case => reset bit 0x20 (~0x20 = 0xDF).
-  return ((c & 0xDF) == (alpha & 0xDF));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // https://en.cppreference.com/w/cpp/string/byte/isxdigit
@@ -69,22 +67,25 @@ inline bool is_alpha_char(char c, char alpha) {
 // functions that are not affected by the currently installed C locale. although
 // some implementations (e.g. Microsoft in 1252 codepage) may classify
 // additional single-byte characters as digits.
-inline bool is_digit(char c) { return check_ascii_range(c, '0', '9'); }
+inline bool is_digit(char c) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 inline bool is_xdigit(char c) {
-  // Replace by look-up table.
-  return is_digit(c) || check_ascii_range(c & 0xDF, 'a' & 0xDF, 'f' & 0xDF);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Case-insensitive isalnum
-inline bool is_alnum(char c) { return is_alpha(c) || is_digit(c); }
+inline bool is_alnum(char c) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 inline char CharToUpper(char c) {
-  return static_cast<char>(::toupper(static_cast<unsigned char>(c)));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline char CharToLower(char c) {
-  return static_cast<char>(::tolower(static_cast<unsigned char>(c)));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // @end-locale-independent functions for ASCII character set
@@ -129,86 +130,42 @@ std::string NumToStringImplWrapper(T t, const char* fmt, int precision = 0) {
 // converted to a string of digits, and we don't use scientific notation.
 template <typename T>
 std::string NumToString(T t) {
-  // clang-format off
-
-  #ifndef FLATBUFFERS_PREFER_PRINTF
-    std::stringstream ss;
-    ss << t;
-    return ss.str();
-  #else // FLATBUFFERS_PREFER_PRINTF
-    auto v = static_cast<long long>(t);
-    return NumToStringImplWrapper(v, "%.*lld");
-  #endif // FLATBUFFERS_PREFER_PRINTF
-  // clang-format on
+    __builtin_trap() /* STUB: not implemented */;
 }
 // Avoid char types used as character data.
 template <>
 inline std::string NumToString<signed char>(signed char t) {
-  return NumToString(static_cast<int>(t));
+    __builtin_trap() /* STUB: not implemented */;
 }
 template <>
 inline std::string NumToString<unsigned char>(unsigned char t) {
-  return NumToString(static_cast<int>(t));
+    __builtin_trap() /* STUB: not implemented */;
 }
 template <>
 inline std::string NumToString<char>(char t) {
-  return NumToString(static_cast<int>(t));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Special versions for floats/doubles.
 template <typename T>
 std::string FloatToString(T t, int precision) {
-  // clang-format off
-
-  #ifndef FLATBUFFERS_PREFER_PRINTF
-    // to_string() prints different numbers of digits for floats depending on
-    // platform and isn't available on Android, so we use stringstream
-    std::stringstream ss;
-    // Use std::fixed to suppress scientific notation.
-    ss << std::fixed;
-    // Default precision is 6, we want that to be higher for doubles.
-    ss << std::setprecision(precision);
-    ss << t;
-    auto s = ss.str();
-  #else // FLATBUFFERS_PREFER_PRINTF
-    auto v = static_cast<double>(t);
-    auto s = NumToStringImplWrapper(v, "%0.*f", precision);
-  #endif // FLATBUFFERS_PREFER_PRINTF
-  // clang-format on
-  // Sadly, std::fixed turns "1" into "1.00000", so here we undo that.
-  auto p = s.find_last_not_of('0');
-  if (p != std::string::npos) {
-    // Strip trailing zeroes. If it is a whole number, keep one zero.
-    s.resize(p + (s[p] == '.' ? 2 : 1));
-  }
-  return s;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline std::string NumToString<double>(double t) {
-  return FloatToString(t, 12);
+    __builtin_trap() /* STUB: not implemented */;
 }
 template <>
 inline std::string NumToString<float>(float t) {
-  return FloatToString(t, 6);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Convert an integer value to a hexadecimal string.
 // The returned string length is always xdigits long, prefixed by 0 digits.
 // For example, IntToStringHex(0x23, 8) returns the string "00000023".
 inline std::string IntToStringHex(int i, int xdigits) {
-  FLATBUFFERS_ASSERT(i >= 0);
-  // clang-format off
-
-  #ifndef FLATBUFFERS_PREFER_PRINTF
-    std::stringstream ss;
-    ss << std::setw(xdigits) << std::setfill('0') << std::hex << std::uppercase
-       << i;
-    return ss.str();
-  #else // FLATBUFFERS_PREFER_PRINTF
-    return NumToStringImplWrapper(i, "%.*X", xdigits);
-  #endif // FLATBUFFERS_PREFER_PRINTF
-  // clang-format on
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // clang-format off
@@ -225,7 +182,9 @@ inline std::string IntToStringHex(int i, int xdigits) {
     locale_type locale_;
     static ClassicLocale instance_;
   public:
-    static locale_type Get() { return instance_.locale_; }
+    static locale_type Get() {
+    __builtin_trap() /* STUB: not implemented */;
+}
   };
 
   #ifdef _MSC_VER
@@ -253,22 +212,22 @@ inline std::string IntToStringHex(int i, int xdigits) {
 
 inline void strtoval_impl(int64_t *val, const char *str, char **endptr,
                                  int base) {
-    *val = __strtoll_impl(str, endptr, base);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline void strtoval_impl(uint64_t *val, const char *str, char **endptr,
                                  int base) {
-  *val = __strtoull_impl(str, endptr, base);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline void strtoval_impl(double *val, const char *str, char **endptr) {
-  *val = __strtod_impl(str, endptr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // UBSAN: double to float is safe if numeric_limits<float>::is_iec559 is true.
 FLATBUFFERS_SUPPRESS_UBSAN("float-cast-overflow")
 inline void strtoval_impl(float *val, const char *str, char **endptr) {
-  *val = __strtof_impl(str, endptr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 #undef __strtoull_impl
 #undef __strtoll_impl
@@ -292,41 +251,12 @@ template <typename T>
 inline bool StringToIntegerImpl(T* val, const char* const str,
                                 const int base = 0,
                                 const bool check_errno = true) {
-  // T is int64_t or uint64_T
-  FLATBUFFERS_ASSERT(str);
-  if (base <= 0) {
-    auto s = str;
-    while (*s && !is_digit(*s)) s++;
-    if (s[0] == '0' && is_alpha_char(s[1], 'X'))
-      return StringToIntegerImpl(val, str, 16, check_errno);
-    // if a prefix not match, try base=10
-    return StringToIntegerImpl(val, str, 10, check_errno);
-  } else {
-    if (check_errno) errno = 0;  // clear thread-local errno
-    auto endptr = str;
-    strtoval_impl(val, str, const_cast<char**>(&endptr), base);
-    if ((*endptr != '\0') || (endptr == str)) {
-      *val = 0;      // erase partial result
-      return false;  // invalid string
-    }
-    // errno is out-of-range, return MAX/MIN
-    if (check_errno && errno) return false;
-    return true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T>
 inline bool StringToFloatImpl(T* val, const char* const str) {
-  // Type T must be either float or double.
-  FLATBUFFERS_ASSERT(str && val);
-  auto end = str;
-  strtoval_impl(val, str, const_cast<char**>(&end));
-  auto done = (end != str) && (*end == '\0');
-  if (!done) *val = 0;  // erase partial result
-  if (done && std::isnan(*val)) {
-    *val = std::numeric_limits<T>::quiet_NaN();
-  }
-  return done;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Convert a string to an instance of T.
@@ -337,89 +267,47 @@ inline bool StringToFloatImpl(T* val, const char* const str) {
 // range error occurs. In this case value MAX(T)/MIN(T) is returned.
 template <typename T>
 inline bool StringToNumber(const char* s, T* val) {
-  // Assert on `unsigned long` and `signed long` on LP64.
-  // If it is necessary, it could be solved with flatbuffers::enable_if<B,T>.
-  static_assert(sizeof(T) < sizeof(int64_t), "unexpected type T");
-  FLATBUFFERS_ASSERT(s && val);
-  int64_t i64;
-  // The errno check isn't needed, will return MAX/MIN on overflow.
-  if (StringToIntegerImpl(&i64, s, 0, false)) {
-    const int64_t max = (flatbuffers::numeric_limits<T>::max)();
-    const int64_t min = flatbuffers::numeric_limits<T>::lowest();
-    if (i64 > max) {
-      *val = static_cast<T>(max);
-      return false;
-    }
-    if (i64 < min) {
-      // For unsigned types return max to distinguish from
-      // "no conversion can be performed" when 0 is returned.
-      *val = static_cast<T>(flatbuffers::is_unsigned<T>::value ? max : min);
-      return false;
-    }
-    *val = static_cast<T>(i64);
-    return true;
-  }
-  *val = 0;
-  return false;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline bool StringToNumber<int64_t>(const char* str, int64_t* val) {
-  return StringToIntegerImpl(val, str);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline bool StringToNumber<uint64_t>(const char* str, uint64_t* val) {
-  if (!StringToIntegerImpl(val, str)) return false;
-  // The strtoull accepts negative numbers:
-  // If the minus sign was part of the input sequence, the numeric value
-  // calculated from the sequence of digits is negated as if by unary minus
-  // in the result type, which applies unsigned integer wraparound rules.
-  // Fix this behaviour (except -0).
-  if (*val) {
-    auto s = str;
-    while (*s && !is_digit(*s)) s++;
-    s = (s > str) ? (s - 1) : s;  // step back to one symbol
-    if (*s == '-') {
-      // For unsigned types return the max to distinguish from
-      // "no conversion can be performed".
-      *val = (flatbuffers::numeric_limits<uint64_t>::max)();
-      return false;
-    }
-  }
-  return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline bool StringToNumber(const char* s, float* val) {
-  return StringToFloatImpl(val, s);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline bool StringToNumber(const char* s, double* val) {
-  return StringToFloatImpl(val, s);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline int64_t StringToInt(const char* s, int base = 10) {
-  int64_t val;
-  return StringToIntegerImpl(&val, s, base) ? val : 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline uint64_t StringToUInt(const char* s, int base = 10) {
-  uint64_t val;
-  return StringToIntegerImpl(&val, s, base) ? val : 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool StringIsFlatbufferNan(const std::string& s) {
-  return s == "nan" || s == "+nan" || s == "-nan";
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool StringIsFlatbufferPositiveInfinity(const std::string& s) {
-  return s == "inf" || s == "+inf" || s == "infinity" || s == "+infinity";
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool StringIsFlatbufferNegativeInfinity(const std::string& s) {
-  return s == "-inf" || s == "-infinity";
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 typedef bool (*LoadFileFunction)(const char* filename, bool binary,
@@ -459,7 +347,7 @@ bool SaveFile(const char* name, const char* buf, size_t len, bool binary);
 // NOTE: this function is deprecated in favor of FileSaver class,
 // but left here for compatibility.
 inline bool SaveFile(const char* name, const std::string& buf, bool binary) {
-  return SaveFile(name, buf.c_str(), buf.size(), binary);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Functionality for minimalistic portable path handling.
@@ -515,26 +403,7 @@ std::string RelativeToRootPath(const std::string& project,
 // Convert a unicode code point into a UTF-8 representation by appending it
 // to a string. Returns the number of bytes generated.
 inline int ToUTF8(uint32_t ucc, std::string* out) {
-  FLATBUFFERS_ASSERT(!(ucc & 0x80000000));  // Top bit can't be set.
-  // 6 possible encodings: http://en.wikipedia.org/wiki/UTF-8
-  for (int i = 0; i < 6; i++) {
-    // Max bits this encoding can represent.
-    uint32_t max_bits = 6 + i * 5 + static_cast<int>(!i);
-    if (ucc < (1u << max_bits)) {  // does it fit?
-      // Remaining bits not encoded in the first byte, store 6 bits each
-      uint32_t remain_bits = i * 6;
-      // Store first byte:
-      (*out) += static_cast<char>((0xFE << (max_bits - remain_bits)) |
-                                  (ucc >> remain_bits));
-      // Store remaining bytes:
-      for (int j = i - 1; j >= 0; j--) {
-        (*out) += static_cast<char>(((ucc >> (j * 6)) & 0x3F) | 0x80);
-      }
-      return i + 1;  // Return the number of bytes added.
-    }
-  }
-  FLATBUFFERS_ASSERT(0);  // Impossible to arrive here.
-  return -1;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Converts whatever prefix of the incoming string corresponds to a valid
@@ -543,56 +412,7 @@ inline int ToUTF8(uint32_t ucc, std::string* out) {
 // returns -1 upon corrupt UTF-8 encoding (ignore the incoming pointer in
 // this case).
 inline int FromUTF8(const char** in) {
-  int len = 0;
-  // Count leading 1 bits.
-  for (int mask = 0x80; mask >= 0x04; mask >>= 1) {
-    if (**in & mask) {
-      len++;
-    } else {
-      break;
-    }
-  }
-  if ((static_cast<unsigned char>(**in) << len) & 0x80)
-    return -1;  // Bit after leading 1's must be 0.
-  if (!len) return *(*in)++;
-  // UTF-8 encoded values with a length are between 2 and 4 bytes.
-  if (len < 2 || len > 4) {
-    return -1;
-  }
-  // Grab initial bits of the code.
-  int ucc = *(*in)++ & ((1 << (7 - len)) - 1);
-  for (int i = 0; i < len - 1; i++) {
-    if ((**in & 0xC0) != 0x80) return -1;  // Upper bits must 1 0.
-    ucc <<= 6;
-    ucc |= *(*in)++ & 0x3F;  // Grab 6 more bits of the code.
-  }
-  // UTF-8 cannot encode values between 0xD800 and 0xDFFF (reserved for
-  // UTF-16 surrogate pairs).
-  if (ucc >= 0xD800 && ucc <= 0xDFFF) {
-    return -1;
-  }
-  // UTF-8 must represent code points in their shortest possible encoding.
-  switch (len) {
-    case 2:
-      // Two bytes of UTF-8 can represent code points from U+0080 to U+07FF.
-      if (ucc < 0x0080 || ucc > 0x07FF) {
-        return -1;
-      }
-      break;
-    case 3:
-      // Three bytes of UTF-8 can represent code points from U+0800 to U+FFFF.
-      if (ucc < 0x0800 || ucc > 0xFFFF) {
-        return -1;
-      }
-      break;
-    case 4:
-      // Four bytes of UTF-8 can represent code points from U+10000 to U+10FFFF.
-      if (ucc < 0x10000 || ucc > 0x10FFFF) {
-        return -1;
-      }
-      break;
-  }
-  return ucc;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 #ifndef FLATBUFFERS_PREFER_PRINTF
@@ -603,137 +423,20 @@ inline int FromUTF8(const char** in) {
 inline std::string WordWrap(const std::string in, size_t max_length,
                             const std::string wrapped_line_prefix,
                             const std::string wrapped_line_suffix) {
-  std::istringstream in_stream(in);
-  std::string wrapped, line, word;
-
-  in_stream >> word;
-  line = word;
-
-  while (in_stream >> word) {
-    if ((line.length() + 1 + word.length() + wrapped_line_suffix.length()) <
-        max_length) {
-      line += " " + word;
-    } else {
-      wrapped += line + wrapped_line_suffix + "\n";
-      line = wrapped_line_prefix + word;
-    }
-  }
-  wrapped += line;
-
-  return wrapped;
+    __builtin_trap() /* STUB: not implemented */;
 }
 #endif  // !FLATBUFFERS_PREFER_PRINTF
 
 inline bool EscapeString(const char* s, size_t length, std::string* _text,
                          bool allow_non_utf8, bool natural_utf8) {
-  std::string& text = *_text;
-  text += "\"";
-  for (uoffset_t i = 0; i < length; i++) {
-    char c = s[i];
-    switch (c) {
-      case '\n':
-        text += "\\n";
-        break;
-      case '\t':
-        text += "\\t";
-        break;
-      case '\r':
-        text += "\\r";
-        break;
-      case '\b':
-        text += "\\b";
-        break;
-      case '\f':
-        text += "\\f";
-        break;
-      case '\"':
-        text += "\\\"";
-        break;
-      case '\\':
-        text += "\\\\";
-        break;
-      default:
-        if (c >= ' ' && c <= '~') {
-          text += c;
-        } else {
-          // Not printable ASCII data. Let's see if it's valid UTF-8 first:
-          const char* utf8 = s + i;
-          int ucc = FromUTF8(&utf8);
-          if (ucc < 0) {
-            if (allow_non_utf8) {
-              text += "\\x";
-              text += IntToStringHex(static_cast<uint8_t>(c), 2);
-            } else {
-              // There are two cases here:
-              //
-              // 1) We reached here by parsing an IDL file. In that case,
-              // we previously checked for non-UTF-8, so we shouldn't reach
-              // here.
-              //
-              // 2) We reached here by someone calling GenText()
-              // on a previously-serialized flatbuffer. The data might have
-              // non-UTF-8 Strings, or might be corrupt.
-              //
-              // In both cases, we have to give up and inform the caller
-              // they have no JSON.
-              return false;
-            }
-          } else {
-            if (natural_utf8) {
-              // utf8 points to past all utf-8 bytes parsed
-              text.append(s + i, static_cast<size_t>(utf8 - s - i));
-            } else if (ucc <= 0xFFFF) {
-              // Parses as Unicode within JSON's \uXXXX range, so use that.
-              text += "\\u";
-              text += IntToStringHex(ucc, 4);
-            } else if (ucc <= 0x10FFFF) {
-              // Encode Unicode SMP values to a surrogate pair using two \u
-              // escapes.
-              uint32_t base = ucc - 0x10000;
-              auto high_surrogate = (base >> 10) + 0xD800;
-              auto low_surrogate = (base & 0x03FF) + 0xDC00;
-              text += "\\u";
-              text += IntToStringHex(high_surrogate, 4);
-              text += "\\u";
-              text += IntToStringHex(low_surrogate, 4);
-            }
-            // Skip past characters recognized.
-            i = static_cast<uoffset_t>(utf8 - s - 1);
-          }
-        }
-        break;
-    }
-  }
-  text += "\"";
-  return true;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline std::string BufferToHexText(const void* buffer, size_t buffer_size,
                                    size_t max_length,
                                    const std::string& wrapped_line_prefix,
                                    const std::string& wrapped_line_suffix) {
-  std::string text = wrapped_line_prefix;
-  size_t start_offset = 0;
-  const char* s = reinterpret_cast<const char*>(buffer);
-  for (size_t i = 0; s && i < buffer_size; i++) {
-    // Last iteration or do we have more?
-    bool have_more = i + 1 < buffer_size;
-    text += "0x";
-    text += IntToStringHex(static_cast<uint8_t>(s[i]), 2);
-    if (have_more) {
-      text += ',';
-    }
-    // If we have more to process and we reached max_length
-    if (have_more &&
-        text.size() + wrapped_line_suffix.size() >= start_offset + max_length) {
-      text += wrapped_line_suffix;
-      text += '\n';
-      start_offset = text.size();
-      text += wrapped_line_prefix;
-    }
-  }
-  text += wrapped_line_suffix;
-  return text;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Remove paired quotes in a string: "text"|'text' -> text.

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -48,35 +50,48 @@ class Array {
   FLATBUFFERS_CONSTEXPR uint16_t size() const { return length; }
 
   return_type Get(uoffset_t i) const {
-    FLATBUFFERS_ASSERT(i < size());
-    return IndirectHelper<T>::Read(Data(), i);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  return_type operator[](uoffset_t i) const { return Get(i); }
+  return_type operator[](uoffset_t i) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // If this is a Vector of enums, T will be its storage type, not the enum
   // type. This function makes it convenient to retrieve value with enum
   // type E.
   template <typename E>
   E GetEnum(uoffset_t i) const {
-    return static_cast<E>(Get(i));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const_iterator begin() const { return const_iterator(Data(), 0); }
-  const_iterator end() const { return const_iterator(Data(), size()); }
+  const_iterator begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  const_iterator end() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   const_reverse_iterator rbegin() const {
-    return const_reverse_iterator(end());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   const_reverse_iterator rend() const {
-    return const_reverse_iterator(begin());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const_iterator cbegin() const { return begin(); }
-  const_iterator cend() const { return end(); }
+  const_iterator cbegin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  const_iterator cend() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const_reverse_iterator crbegin() const { return rbegin(); }
-  const_reverse_iterator crend() const { return rend(); }
+  const_reverse_iterator crbegin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  const_reverse_iterator crend() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Get a mutable pointer to elements inside this array.
   // This method used to mutate arrays of structs followed by a @p Mutate
@@ -85,59 +100,56 @@ class Array {
   //  automatically converted to the correct endianness.
   typename flatbuffers::conditional<scalar_tag::value, void, T*>::type
   GetMutablePointer(uoffset_t i) const {
-    FLATBUFFERS_ASSERT(i < size());
-    return const_cast<T*>(&data()[i]);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Change elements if you have a non-const pointer to this object.
-  void Mutate(uoffset_t i, const T& val) { MutateImpl(scalar_tag(), i, val); }
+  void Mutate(uoffset_t i, const T& val) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // The raw data in little endian format. Use with care.
-  const uint8_t* Data() const { return data_; }
+  const uint8_t* Data() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  uint8_t* Data() { return data_; }
+  uint8_t* Data() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Similarly, but typed, much like std::vector::data
-  const T* data() const { return reinterpret_cast<const T*>(Data()); }
-  T* data() { return reinterpret_cast<T*>(Data()); }
+  const T* data() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  T* data() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Copy data from a span with endian conversion.
   // If this Array and the span overlap, the behavior is undefined.
   void CopyFromSpan(flatbuffers::span<const T, length> src) {
-    const auto p1 = reinterpret_cast<const uint8_t*>(src.data());
-    const auto p2 = Data();
-    FLATBUFFERS_ASSERT(!(p1 >= p2 && p1 < (p2 + length)) &&
-                       !(p2 >= p1 && p2 < (p1 + length)));
-    (void)p1;
-    (void)p2;
-    CopyFromSpanImpl(flatbuffers::bool_constant<is_span_observable>(), src);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  protected:
   void MutateImpl(flatbuffers::true_type, uoffset_t i, const T& val) {
-    FLATBUFFERS_ASSERT(i < size());
-    WriteScalar(data() + i, val);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void MutateImpl(flatbuffers::false_type, uoffset_t i, const T& val) {
-    *(GetMutablePointer(i)) = val;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void CopyFromSpanImpl(flatbuffers::true_type,
                         flatbuffers::span<const T, length> src) {
-    // Use std::memcpy() instead of std::copy() to avoid performance degradation
-    // due to aliasing if T is char or unsigned char.
-    // The size is known at compile time, so memcpy would be inlined.
-    std::memcpy(data(), src.data(), length * sizeof(T));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Copy data from flatbuffers::span with endian conversion.
   void CopyFromSpanImpl(flatbuffers::false_type,
                         flatbuffers::span<const T, length> src) {
-    for (size_type k = 0; k < length; k++) {
-      Mutate(k, src[k]);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // This class is only used to access pre-existing data. Don't ever
   // try to construct these manually.
@@ -169,13 +181,14 @@ class Array<OffsetT<T>, length> {
   typedef const void* return_type;
   typedef uint16_t size_type;
 
-  const uint8_t* Data() const { return data_; }
+  const uint8_t* Data() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Make idl_gen_text.cpp::PrintContainer happy.
   return_type operator[](uoffset_t) const {
-    FLATBUFFERS_ASSERT(false);
-    return nullptr;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   // This class is only used to access pre-existing data.
@@ -225,32 +238,28 @@ make_bytes_span(const Array<U, N>& arr) FLATBUFFERS_NOEXCEPT {
 // TODO: move these Cast-methods to `internal` namespace.
 template <typename T, uint16_t length>
 Array<T, length>& CastToArray(T (&arr)[length]) {
-  return *reinterpret_cast<Array<T, length>*>(arr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T, uint16_t length>
 const Array<T, length>& CastToArray(const T (&arr)[length]) {
-  return *reinterpret_cast<const Array<T, length>*>(arr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename E, typename T, uint16_t length>
 Array<E, length>& CastToArrayOfEnum(T (&arr)[length]) {
-  static_assert(sizeof(E) == sizeof(T), "invalid enum type E");
-  return *reinterpret_cast<Array<E, length>*>(arr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename E, typename T, uint16_t length>
 const Array<E, length>& CastToArrayOfEnum(const T (&arr)[length]) {
-  static_assert(sizeof(E) == sizeof(T), "invalid enum type E");
-  return *reinterpret_cast<const Array<E, length>*>(arr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T, uint16_t length>
 bool operator==(const Array<T, length>& lhs,
                 const Array<T, length>& rhs) noexcept {
-  return std::addressof(lhs) == std::addressof(rhs) ||
-         (lhs.size() == rhs.size() &&
-          std::memcmp(lhs.Data(), rhs.Data(), rhs.size() * sizeof(T)) == 0);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

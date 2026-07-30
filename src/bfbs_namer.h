@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 #ifndef FLATBUFFERS_BFBS_NAMER
 #define FLATBUFFERS_BFBS_NAMER
 
@@ -10,7 +12,9 @@ namespace flatbuffers {
 class BfbsNamer : public Namer {
  public:
   explicit BfbsNamer(Config config, std::set<std::string> keywords)
-      : Namer(config, std::move(keywords)) {}
+      : Namer(config, std::move(keywords)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   using Namer::Constant;
   using Namer::Denamespace;
@@ -29,21 +33,21 @@ class BfbsNamer : public Namer {
   template <typename T>
   std::string Denamespace(T t, std::string& namespace_prefix,
                           const char delimiter = '.') const {
-    return Namer::Denamespace(t->name()->c_str(), namespace_prefix, delimiter);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename T>
   std::string Denamespace(T t, const char delimiter = '.') const {
-    return Namer::Denamespace(t->name()->c_str(), delimiter);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Field(const ::reflection::Field& f) const {
-    return Field(f.name()->str());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   virtual std::string Variable(const ::reflection::Field& f) const {
-    return Variable(f.name()->str());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 }  // namespace flatbuffers

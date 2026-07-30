@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2014 Google Inc. All rights reserved.
  *
@@ -131,57 +133,42 @@ enum BaseType {
   FLATBUFFERS_GEN_TYPES(FLATBUFFERS_TD)
 #undef FLATBUFFERS_TD
 
-inline bool IsScalar (BaseType t) { return t >= BASE_TYPE_UTYPE &&
-                                           t <= BASE_TYPE_DOUBLE; }
-inline bool IsInteger(BaseType t) { return t >= BASE_TYPE_UTYPE &&
-                                           t <= BASE_TYPE_ULONG; }
-inline bool IsFloat  (BaseType t) { return t == BASE_TYPE_FLOAT ||
-                                           t == BASE_TYPE_DOUBLE; }
-inline bool IsLong   (BaseType t) { return t == BASE_TYPE_LONG ||
-                                           t == BASE_TYPE_ULONG; }
-inline bool IsBool   (BaseType t) { return t == BASE_TYPE_BOOL; }
-inline bool IsOneByte(BaseType t) { return t >= BASE_TYPE_UTYPE &&
-                                           t <= BASE_TYPE_UCHAR; }
-inline bool IsVector (BaseType t) { return t == BASE_TYPE_VECTOR ||
-                                           t == BASE_TYPE_VECTOR64; }
+inline bool IsScalar (BaseType t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+inline bool IsInteger(BaseType t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+inline bool IsFloat  (BaseType t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+inline bool IsLong   (BaseType t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+inline bool IsBool   (BaseType t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+inline bool IsOneByte(BaseType t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+inline bool IsVector (BaseType t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 inline bool IsUnsigned(BaseType t) {
-  return (t == BASE_TYPE_UTYPE)  || (t == BASE_TYPE_UCHAR) ||
-         (t == BASE_TYPE_USHORT) || (t == BASE_TYPE_UINT)  ||
-         (t == BASE_TYPE_ULONG);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline size_t SizeOf(const BaseType t) {
-  switch (t) {
-  #define FLATBUFFERS_TD(ENUM, IDLTYPE, CTYPE, ...) \
-    case BASE_TYPE_##ENUM: return sizeof(CTYPE);
-      FLATBUFFERS_GEN_TYPES(FLATBUFFERS_TD)
-  #undef FLATBUFFERS_TD
-    default: FLATBUFFERS_ASSERT(0);
-  }
-  return 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline const char* TypeName(const BaseType t) {
-  switch (t) {
-  #define FLATBUFFERS_TD(ENUM, IDLTYPE, ...) \
-    case BASE_TYPE_##ENUM: return IDLTYPE;
-      FLATBUFFERS_GEN_TYPES(FLATBUFFERS_TD)
-  #undef FLATBUFFERS_TD
-    default: FLATBUFFERS_ASSERT(0);
-  }
-  return nullptr;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline const char* StringOf(const BaseType t) {
-  switch (t) {
-  #define FLATBUFFERS_TD(ENUM, IDLTYPE, CTYPE, ...) \
-    case BASE_TYPE_##ENUM: return #CTYPE;
-      FLATBUFFERS_GEN_TYPES(FLATBUFFERS_TD)
-  #undef FLATBUFFERS_TD
-    default: FLATBUFFERS_ASSERT(0);
-  }
-  return "";
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // clang-format on
@@ -199,16 +186,17 @@ struct Type {
         element(BASE_TYPE_NONE),
         struct_def(_sd),
         enum_def(_ed),
-        fixed_length(_fixed_length) {}
+        fixed_length(_fixed_length) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool operator==(const Type& o) const {
-    return base_type == o.base_type && element == o.element &&
-           struct_def == o.struct_def && enum_def == o.enum_def;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Type VectorType() const {
-    return Type(element, struct_def, enum_def, fixed_length);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Offset<reflection::Type> Serialize(FlatBufferBuilder* builder) const;
 
@@ -227,7 +215,9 @@ struct Type {
 struct Value {
   Value()
       : constant("0"),
-        offset(static_cast<voffset_t>(~(static_cast<voffset_t>(0U)))) {}
+        offset(static_cast<voffset_t>(~(static_cast<voffset_t>(0U)))) {
+    __builtin_trap() /* STUB: not implemented */;
+}
   Type type;
   std::string constant;
   voffset_t offset;
@@ -245,28 +235,16 @@ class SymbolTable {
   }
 
   bool Add(const std::string& name, T* e) {
-    vec.emplace_back(e);
-    auto it = dict.find(name);
-    if (it != dict.end()) return true;
-    dict[name] = e;
-    return false;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void Move(const std::string& oldname, const std::string& newname) {
-    auto it = dict.find(oldname);
-    if (it != dict.end()) {
-      auto obj = it->second;
-      dict.erase(it);
-      dict[newname] = obj;
-    } else {
-      FLATBUFFERS_ASSERT(false);
-    }
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   T* Lookup(const std::string& name) const {
-    auto it = dict.find(name);
-    return it == dict.end() ? nullptr : it->second;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  public:
   std::map<std::string, T*> dict;  // quick lookup
@@ -275,7 +253,9 @@ class SymbolTable {
 
 // A name space, as set in the schema.
 struct Namespace {
-  Namespace() : from_table(0) {}
+  Namespace() : from_table(0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Given a (potentially unqualified) name, return the "fully qualified" name
   // which has a full namespaced descriptor.
@@ -289,12 +269,7 @@ struct Namespace {
 };
 
 inline bool operator<(const Namespace& a, const Namespace& b) {
-  size_t min_size = std::min(a.components.size(), b.components.size());
-  for (size_t i = 0; i < min_size; ++i) {
-    if (a.components[i] != b.components[i])
-      return a.components[i] < b.components[i];
-  }
-  return a.components.size() < b.components.size();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Base class for all definition types (fields, structs_, enums_).
@@ -305,7 +280,9 @@ struct Definition {
         serialized_location(0),
         index(-1),
         refcount(1),
-        declaration_file(nullptr) {}
+        declaration_file(nullptr) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   flatbuffers::Offset<
       flatbuffers::Vector<flatbuffers::Offset<reflection::KeyValue>>>
@@ -339,20 +316,30 @@ struct FieldDef : public Definition {
         presence(kDefault),
         nested_flatbuffer(nullptr),
         padding(0),
-        sibling_union_field(nullptr) {}
+        sibling_union_field(nullptr) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Offset<reflection::Field> Serialize(FlatBufferBuilder* builder, uint16_t id,
                                       const Parser& parser) const;
 
   bool Deserialize(Parser& parser, const reflection::Field* field);
 
-  bool IsScalarOptional() const { return IsScalar() && IsOptional(); }
+  bool IsScalarOptional() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
   bool IsScalar() const {
-    return ::flatbuffers::IsScalar(value.type.base_type);
-  }
-  bool IsOptional() const { return presence == kOptional; }
-  bool IsRequired() const { return presence == kRequired; }
-  bool IsDefault() const { return presence == kDefault; }
+    __builtin_trap() /* STUB: not implemented */;
+}
+  bool IsOptional() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  bool IsRequired() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  bool IsDefault() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Value value;
   bool deprecated;  // Field is allowed to be present in old data, but can't be.
@@ -375,13 +362,8 @@ struct FieldDef : public Definition {
     kDefault,
   };
   Presence static MakeFieldPresence(bool optional, bool required) {
-    FLATBUFFERS_ASSERT(!(required && optional));
-    // clang-format off
-    return required ? FieldDef::kRequired
-         : optional ? FieldDef::kOptional
-                    : FieldDef::kDefault;
-    // clang-format on
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
   Presence presence;
 
   StructDef* nested_flatbuffer;  // This field contains nested FlatBuffer data.
@@ -408,13 +390,13 @@ struct StructDef : public Definition {
         has_key(false),
         minalign(1),
         bytesize(0),
-        cycle_status{CycleStatus::NotChecked} {}
+        cycle_status{CycleStatus::NotChecked} {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void PadLastField(size_t min_align) {
-    auto padding = PaddingBytes(bytesize, min_align);
-    bytesize += padding;
-    if (fields.vec.size()) fields.vec.back()->padding = padding;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Offset<reflection::Object> Serialize(FlatBufferBuilder* builder,
                                        const Parser& parser) const;
@@ -452,10 +434,18 @@ struct EnumVal {
   bool DeserializeAttributes(Parser& parser,
                              const Vector<Offset<reflection::KeyValue>>* attrs);
 
-  uint64_t GetAsUInt64() const { return static_cast<uint64_t>(value); }
-  int64_t GetAsInt64() const { return value; }
-  bool IsZero() const { return 0 == value; }
-  bool IsNonZero() const { return !IsZero(); }
+  uint64_t GetAsUInt64() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  int64_t GetAsInt64() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  bool IsZero() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  bool IsNonZero() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   std::string name;
   std::vector<std::string> doc_comment;
@@ -467,14 +457,20 @@ struct EnumVal {
   friend EnumValBuilder;
   friend bool operator==(const EnumVal& lhs, const EnumVal& rhs);
 
-  EnumVal(const std::string& _name, int64_t _val) : name(_name), value(_val) {}
-  EnumVal() : value(0) {}
+  EnumVal(const std::string& _name, int64_t _val) : name(_name), value(_val) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  EnumVal() : value(0) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   int64_t value;
 };
 
 struct EnumDef : public Definition {
-  EnumDef() : is_union(false), uses_multiple_type_instances(false) {}
+  EnumDef() : is_union(false), uses_multiple_type_instances(false) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   Offset<reflection::Enum> Serialize(FlatBufferBuilder* builder,
                                      const Parser& parser) const;
@@ -492,24 +488,29 @@ struct EnumDef : public Definition {
   // Returns the number of integer steps from v1 to v2.
   uint64_t Distance(const EnumVal* v1, const EnumVal* v2) const;
   // Returns the number of integer steps from Min to Max.
-  uint64_t Distance() const { return Distance(MinValue(), MaxValue()); }
+  uint64_t Distance() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   EnumVal* ReverseLookup(int64_t enum_idx,
                          bool skip_union_default = false) const;
   EnumVal* FindByValue(const std::string& constant) const;
 
   std::string ToString(const EnumVal& ev) const {
-    return IsUInt64() ? NumToString(ev.GetAsUInt64())
-                      : NumToString(ev.GetAsInt64());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  size_t size() const { return vals.vec.size(); }
+  size_t size() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const std::vector<EnumVal*>& Vals() const { return vals.vec; }
+  const std::vector<EnumVal*>& Vals() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   const EnumVal* Lookup(const std::string& enum_name) const {
-    return vals.Lookup(enum_name);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool is_union;
   // Type is a union which uses type aliases where at least one type is
@@ -519,92 +520,77 @@ struct EnumDef : public Definition {
 
  private:
   bool IsUInt64() const {
-    return (BASE_TYPE_ULONG == underlying_type.base_type);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   friend EnumValBuilder;
   SymbolTable<EnumVal> vals;
 };
 
 inline bool IsString(const Type& type) {
-  return type.base_type == BASE_TYPE_STRING;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsStruct(const Type& type) {
-  return type.base_type == BASE_TYPE_STRUCT && type.struct_def->fixed;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsIncompleteStruct(const Type& type) {
-  return type.base_type == BASE_TYPE_STRUCT && type.struct_def->predecl;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsTable(const Type& type) {
-  return type.base_type == BASE_TYPE_STRUCT && !type.struct_def->fixed;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsUnion(const Type& type) {
-  return type.enum_def != nullptr && type.enum_def->is_union;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsUnionType(const Type& type) {
-  return IsUnion(type) && IsInteger(type.base_type);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
-inline bool IsVector(const Type& type) { return IsVector(type.base_type); }
+inline bool IsVector(const Type& type) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 inline bool IsVectorOfStruct(const Type& type) {
-  return IsVector(type) && IsStruct(type.VectorType());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsVectorOfTable(const Type& type) {
-  return IsVector(type) && IsTable(type.VectorType());
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsArray(const Type& type) {
-  return type.base_type == BASE_TYPE_ARRAY;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsSeries(const Type& type) {
-  return IsVector(type) || IsArray(type);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool IsEnum(const Type& type) {
-  return type.enum_def != nullptr && IsInteger(type.base_type);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline size_t InlineSize(const Type& type) {
-  return IsStruct(type)
-             ? type.struct_def->bytesize
-             : (IsArray(type)
-                    ? InlineSize(type.VectorType()) * type.fixed_length
-                    : SizeOf(type.base_type));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline size_t InlineAlignment(const Type& type) {
-  if (IsStruct(type)) {
-    return type.struct_def->minalign;
-  } else if (IsArray(type)) {
-    return IsStruct(type.VectorType()) ? type.struct_def->minalign
-                                       : SizeOf(type.element);
-  } else {
-    return SizeOf(type.base_type);
-  }
+    __builtin_trap() /* STUB: not implemented */;
 }
 inline bool operator==(const EnumVal& lhs, const EnumVal& rhs) {
-  return lhs.value == rhs.value;
+    __builtin_trap() /* STUB: not implemented */;
 }
 inline bool operator!=(const EnumVal& lhs, const EnumVal& rhs) {
-  return !(lhs == rhs);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline bool EqualByName(const Type& a, const Type& b) {
-  return a.base_type == b.base_type && a.element == b.element &&
-         (a.struct_def == b.struct_def ||
-          (a.struct_def != nullptr && b.struct_def != nullptr &&
-           a.struct_def->name == b.struct_def->name)) &&
-         (a.enum_def == b.enum_def ||
-          (a.enum_def != nullptr && b.enum_def != nullptr &&
-           a.enum_def->name == b.enum_def->name));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 struct RPCCall : public Definition {
@@ -639,7 +625,7 @@ struct IncludedFile {
 
 // Since IncludedFile is contained within a std::set, need to provide ordering.
 inline bool operator<(const IncludedFile& a, const IncludedFile& b) {
-  return a.filename < b.filename;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Container of options that may apply to any of the source/text generators.
@@ -882,7 +868,9 @@ struct IDLOptions {
         grpc_filename_suffix(".fb"),
         grpc_use_system_headers(true),
         grpc_callback_api(false),
-        grpc_python_typed_handlers(false) {}
+        grpc_python_typed_handlers(false) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 // This encapsulates where the parser is in the current source file.
@@ -893,25 +881,22 @@ struct ParserState {
         line_start_(nullptr),
         line_(0),
         token_(-1),
-        attr_is_trivial_ascii_string_(true) {}
+        attr_is_trivial_ascii_string_(true) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  protected:
   void ResetState(const char* source) {
-    prev_cursor_ = source;
-    cursor_ = source;
-    line_ = 0;
-    MarkNewLine();
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   void MarkNewLine() {
-    line_start_ = cursor_;
-    line_ += 1;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   int64_t CursorPosition() const {
-    FLATBUFFERS_ASSERT(cursor_ && line_start_ && cursor_ >= line_start_);
-    return static_cast<int64_t>(cursor_ - line_start_);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   const char* prev_cursor_;
   const char* cursor_;
@@ -937,25 +922,23 @@ struct ParserState {
 class CheckedError {
  public:
   explicit CheckedError(bool error)
-      : is_error_(error), has_been_checked_(false) {}
+      : is_error_(error), has_been_checked_(false) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   CheckedError& operator=(const CheckedError& other) {
-    is_error_ = other.is_error_;
-    has_been_checked_ = false;
-    other.has_been_checked_ = true;
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   CheckedError(const CheckedError& other) {
-    *this = other;  // Use assignment operator.
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   ~CheckedError() { FLATBUFFERS_ASSERT(has_been_checked_); }
 
   bool Check() {
-    has_been_checked_ = true;
-    return is_error_;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   bool is_error_;
@@ -987,46 +970,8 @@ class Parser : public ParserState {
         source_(nullptr),
         anonymous_counter_(0),
         parse_depth_counter_(0) {
-    if (opts.force_defaults) {
-      builder_.ForceDefaults(true);
-    }
-    // Start out with the empty namespace being current.
-    empty_namespace_ = new Namespace();
-    namespaces_.push_back(empty_namespace_);
-    current_namespace_ = empty_namespace_;
-    known_attributes_["deprecated"] = true;
-    known_attributes_["required"] = true;
-    known_attributes_["key"] = true;
-    known_attributes_["shared"] = true;
-    known_attributes_["hash"] = true;
-    known_attributes_["id"] = true;
-    known_attributes_["force_align"] = true;
-    known_attributes_["bit_flags"] = true;
-    known_attributes_["original_order"] = true;
-    known_attributes_["nested_flatbuffer"] = true;
-    known_attributes_["csharp_partial"] = true;
-    known_attributes_["streaming"] = true;
-    known_attributes_["idempotent"] = true;
-    known_attributes_["cpp_type"] = true;
-    known_attributes_["cpp_ptr_type"] = true;
-    known_attributes_["cpp_ptr_type_get"] = true;
-    known_attributes_["cpp_str_type"] = true;
-    known_attributes_["cpp_str_flex_ctor"] = true;
-    known_attributes_["native_inline"] = true;
-    known_attributes_["native_custom_alloc"] = true;
-    known_attributes_["native_type"] = true;
-    known_attributes_["native_type_pack_name"] = true;
-    known_attributes_["native_default"] = true;
-    known_attributes_["flexbuffer"] = true;
-    known_attributes_["private"] = true;
-
-    // An attribute added to a field to indicate that is uses 64-bit addressing.
-    known_attributes_["offset64"] = true;
-
-    // An attribute added to a vector field to indicate that it uses 64-bit
-    // addressing and it has a 64-bit length.
-    known_attributes_["vector64"] = true;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Copying is not allowed
   Parser(const Parser&) = delete;

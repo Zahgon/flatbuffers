@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -38,95 +40,95 @@ struct VectorIterator {
 
   static const SizeT element_stride = IndirectHelper<T>::element_stride;
 
-  VectorIterator(Data data, SizeT i) : data_(data + element_stride * i) {}
-  VectorIterator(const VectorIterator& other) : data_(other.data_) {}
-  VectorIterator() : data_(nullptr) {}
+  VectorIterator(Data data, SizeT i) : data_(data + element_stride * i) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  VectorIterator(const VectorIterator& other) : data_(other.data_) {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  VectorIterator() : data_(nullptr) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator& operator=(const VectorIterator& other) {
-    data_ = other.data_;
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator& operator=(VectorIterator&& other) {
-    data_ = other.data_;
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool operator==(const VectorIterator& other) const {
-    return data_ == other.data_;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool operator!=(const VectorIterator& other) const {
-    return data_ != other.data_;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool operator<(const VectorIterator& other) const {
-    return data_ < other.data_;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool operator>(const VectorIterator& other) const {
-    return data_ > other.data_;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool operator<=(const VectorIterator& other) const {
-    return !(data_ > other.data_);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool operator>=(const VectorIterator& other) const {
-    return !(data_ < other.data_);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   difference_type operator-(const VectorIterator& other) const {
-    return (data_ - other.data_) / element_stride;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Note: return type is incompatible with the standard
   // `reference operator*()`.
-  IT operator*() const { return IndirectHelper<T>::Read(data_, 0); }
+  IT operator*() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Note: return type is incompatible with the standard
   // `pointer operator->()`.
-  IT operator->() const { return IndirectHelper<T>::Read(data_, 0); }
+  IT operator->() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator& operator++() {
-    data_ += element_stride;
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator operator++(int) {
-    VectorIterator temp(data_, 0);
-    data_ += element_stride;
-    return temp;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator operator+(const SizeT& offset) const {
-    return VectorIterator(data_ + offset * element_stride, 0);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator& operator+=(const SizeT& offset) {
-    data_ += offset * element_stride;
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator& operator--() {
-    data_ -= element_stride;
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator operator--(int) {
-    VectorIterator temp(data_, 0);
-    data_ -= element_stride;
-    return temp;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator operator-(const SizeT& offset) const {
-    return VectorIterator(data_ - offset * element_stride, 0);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   VectorIterator& operator-=(const SizeT& offset) {
-    data_ -= offset * element_stride;
-    return *this;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  private:
   Data data_;
@@ -138,21 +140,21 @@ using VectorConstIterator = VectorIterator<T, IT, const uint8_t*, SizeT>;
 template <typename Iterator>
 struct VectorReverseIterator : public std::reverse_iterator<Iterator> {
   explicit VectorReverseIterator(Iterator iter)
-      : std::reverse_iterator<Iterator>(iter) {}
+      : std::reverse_iterator<Iterator>(iter) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Note: return type is incompatible with the standard
   // `reference operator*()`.
   typename Iterator::value_type operator*() const {
-    auto tmp = std::reverse_iterator<Iterator>::current;
-    return *--tmp;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Note: return type is incompatible with the standard
   // `pointer operator->()`.
   typename Iterator::value_type operator->() const {
-    auto tmp = std::reverse_iterator<Iterator>::current;
-    return *--tmp;
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 // This is used as a helper type for accessing vectors.
@@ -175,16 +177,22 @@ class Vector {
       scalar_tag::value && !std::is_pointer<T>::value &&
       (FLATBUFFERS_LITTLEENDIAN || sizeof(T) == 1);
 
-  SizeT size() const { return EndianScalar(length_); }
+  SizeT size() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Returns true if the vector is empty.
   //
   // This just provides another standardized method that is expected of vectors.
-  bool empty() const { return size() == 0; }
+  bool empty() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Deprecated: use size(). Here for backwards compatibility.
   FLATBUFFERS_ATTRIBUTE([[deprecated("use size() instead")]])
-  SizeT Length() const { return size(); }
+  SizeT Length() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   typedef SizeT size_type;
   typedef typename IndirectHelper<T>::return_type return_type;
@@ -192,113 +200,126 @@ class Vector {
   typedef return_type value_type;
 
   return_type Get(SizeT i) const {
-    FLATBUFFERS_ASSERT(i < size());
-    return IndirectHelper<T>::Read(Data(), i);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  return_type operator[](SizeT i) const { return Get(i); }
+  return_type operator[](SizeT i) const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // If this is a Vector of enums, T will be its storage type, not the enum
   // type. This function makes it convenient to retrieve value with enum
   // type E.
   template <typename E>
   E GetEnum(SizeT i) const {
-    return static_cast<E>(Get(i));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // If this a vector of unions, this does the cast for you. There's no check
   // to make sure this is the right type!
   template <typename U>
   const U* GetAs(SizeT i) const {
-    return reinterpret_cast<const U*>(Get(i));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // If this a vector of unions, this does the cast for you. There's no check
   // to make sure this is actually a string!
   const String* GetAsString(SizeT i) const {
-    return reinterpret_cast<const String*>(Get(i));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   const void* GetStructFromOffset(size_t o) const {
-    return reinterpret_cast<const void*>(Data() + o);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  iterator begin() { return iterator(Data(), 0); }
-  const_iterator begin() const { return const_iterator(Data(), 0); }
+  iterator begin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  const_iterator begin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  iterator end() { return iterator(Data(), size()); }
-  const_iterator end() const { return const_iterator(Data(), size()); }
+  iterator end() {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  const_iterator end() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  reverse_iterator rbegin() { return reverse_iterator(end()); }
+  reverse_iterator rbegin() {
+    __builtin_trap() /* STUB: not implemented */;
+}
   const_reverse_iterator rbegin() const {
-    return const_reverse_iterator(end());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  reverse_iterator rend() { return reverse_iterator(begin()); }
+  reverse_iterator rend() {
+    __builtin_trap() /* STUB: not implemented */;
+}
   const_reverse_iterator rend() const {
-    return const_reverse_iterator(begin());
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const_iterator cbegin() const { return begin(); }
+  const_iterator cbegin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const_iterator cend() const { return end(); }
+  const_iterator cend() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const_reverse_iterator crbegin() const { return rbegin(); }
+  const_reverse_iterator crbegin() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  const_reverse_iterator crend() const { return rend(); }
+  const_reverse_iterator crend() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Change elements if you have a non-const pointer to this object.
   // Scalars only. See reflection.h, and the documentation.
   void Mutate(SizeT i, const T& val) {
-    FLATBUFFERS_ASSERT(i < size());
-    WriteScalar(data() + i, val);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Change an element of a vector of tables (or strings).
   // "val" points to the new table/string, as you can obtain from
   // e.g. reflection::AddFlatBuffer().
   void MutateOffset(SizeT i, const uint8_t* val) {
-    FLATBUFFERS_ASSERT(i < size());
-    static_assert(sizeof(T) == sizeof(SizeT), "Unrelated types");
-    WriteScalar(data() + i,
-                static_cast<SizeT>(val - (Data() + i * sizeof(SizeT))));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Get a mutable pointer to tables/strings inside this vector.
   mutable_return_type GetMutableObject(SizeT i) const {
-    FLATBUFFERS_ASSERT(i < size());
-    return const_cast<mutable_return_type>(IndirectHelper<T>::Read(Data(), i));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // The raw data in little endian format. Use with care.
   const uint8_t* Data() const {
-    return reinterpret_cast<const uint8_t*>(&length_ + 1);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  uint8_t* Data() { return reinterpret_cast<uint8_t*>(&length_ + 1); }
+  uint8_t* Data() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   // Similarly, but typed, much like std::vector::data
-  const T* data() const { return reinterpret_cast<const T*>(Data()); }
-  T* data() { return reinterpret_cast<T*>(Data()); }
+  const T* data() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
+  T* data() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename K>
   return_type LookupByKey(K key) const {
-    void* search_result = std::bsearch(
-        &key, Data(), size(), IndirectHelper<T>::element_stride, KeyCompare<K>);
-
-    if (!search_result) {
-      return nullptr;  // Key not found.
-    }
-
-    const uint8_t* element = reinterpret_cast<const uint8_t*>(search_result);
-
-    return IndirectHelper<T>::Read(element, 0);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   template <typename K>
   mutable_return_type MutableLookupByKey(K key) {
-    return const_cast<mutable_return_type>(LookupByKey(key));
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  protected:
   // This class is only used to access pre-existing data. Don't ever
@@ -315,14 +336,8 @@ class Vector {
 
   template <typename K>
   static int KeyCompare(const void* ap, const void* bp) {
-    const K* key = reinterpret_cast<const K*>(ap);
-    const uint8_t* data = reinterpret_cast<const uint8_t*>(bp);
-    auto table = IndirectHelper<T>::Read(data, 0);
-
-    // std::bsearch compares with the operands transposed, so we negate the
-    // result here.
-    return -table->KeyCompareWithValue(*key);
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template <typename T>
@@ -414,12 +429,16 @@ FLATBUFFERS_CONSTEXPR_CPP11 flatbuffers::span<const U> make_structs_span(
 // don't know what the element types are (used with reflection.h).
 class VectorOfAny {
  public:
-  uoffset_t size() const { return EndianScalar(length_); }
+  uoffset_t size() const {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   const uint8_t* Data() const {
-    return reinterpret_cast<const uint8_t*>(&length_ + 1);
-  }
-  uint8_t* Data() { return reinterpret_cast<uint8_t*>(&length_ + 1); }
+    __builtin_trap() /* STUB: not implemented */;
+}
+  uint8_t* Data() {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
  protected:
   VectorOfAny();
@@ -433,21 +452,19 @@ class VectorOfAny {
 
 template <typename T, typename U>
 Vector<Offset<T>>* VectorCast(Vector<Offset<U>>* ptr) {
-  static_assert(std::is_base_of<T, U>::value, "Unrelated types");
-  return reinterpret_cast<Vector<Offset<T>>*>(ptr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T, typename U>
 const Vector<Offset<T>>* VectorCast(const Vector<Offset<U>>* ptr) {
-  static_assert(std::is_base_of<T, U>::value, "Unrelated types");
-  return reinterpret_cast<const Vector<Offset<T>>*>(ptr);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Convenient helper function to get the length of any vector, regardless
 // of whether it is null or not (the field is not set).
 template <typename T>
 static inline size_t VectorLength(const Vector<T>* v) {
-  return v ? v->size() : 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

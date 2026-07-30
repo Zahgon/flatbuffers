@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2021 Google Inc. All rights reserved.
  *
@@ -26,12 +28,16 @@ namespace flatbuffers {
 class DefaultAllocator : public Allocator {
  public:
   uint8_t* allocate(size_t size) FLATBUFFERS_OVERRIDE {
-    return new uint8_t[size];
-  }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  void deallocate(uint8_t* p, size_t) FLATBUFFERS_OVERRIDE { delete[] p; }
+  void deallocate(uint8_t* p, size_t) FLATBUFFERS_OVERRIDE {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
-  static void dealloc(void* p, size_t) { delete[] static_cast<uint8_t*>(p); }
+  static void dealloc(void* p, size_t) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 // These functions allow for a null allocator to mean use the default allocator,
@@ -39,24 +45,17 @@ class DefaultAllocator : public Allocator {
 // This is to avoid having a statically or dynamically allocated default
 // allocator, or having to move it between the classes that may own it.
 inline uint8_t* Allocate(Allocator* allocator, size_t size) {
-  return allocator ? allocator->allocate(size)
-                   : DefaultAllocator().allocate(size);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline void Deallocate(Allocator* allocator, uint8_t* p, size_t size) {
-  if (allocator)
-    allocator->deallocate(p, size);
-  else
-    DefaultAllocator().deallocate(p, size);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline uint8_t* ReallocateDownward(Allocator* allocator, uint8_t* old_p,
                                    size_t old_size, size_t new_size,
                                    size_t in_use_back, size_t in_use_front) {
-  return allocator ? allocator->reallocate_downward(old_p, old_size, new_size,
-                                                    in_use_back, in_use_front)
-                   : DefaultAllocator().reallocate_downward(
-                         old_p, old_size, new_size, in_use_back, in_use_front);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers

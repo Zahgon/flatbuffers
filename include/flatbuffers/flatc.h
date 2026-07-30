@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2017 Google Inc. All rights reserved.
  *
@@ -78,13 +80,17 @@ class FlatCompiler {
 
   // Parameters required to initialize the FlatCompiler.
   struct InitParams {
-    InitParams() : warn_fn(nullptr), error_fn(nullptr) {}
+    InitParams() : warn_fn(nullptr), error_fn(nullptr) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     WarnFn warn_fn;
     ErrorFn error_fn;
   };
 
-  explicit FlatCompiler(const InitParams& params) : params_(params) {}
+  explicit FlatCompiler(const InitParams& params) : params_(params) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   bool RegisterCodeGenerator(const FlatCOption& option,
                              std::shared_ptr<CodeGenerator> code_generator);

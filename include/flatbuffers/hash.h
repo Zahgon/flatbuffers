@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 /*
  * Copyright 2015 Google Inc. All rights reserved.
  *
@@ -44,34 +46,22 @@ struct FnvTraits<uint64_t> {
 
 template <typename T>
 T HashFnv1(const char* input) {
-  T hash = FnvTraits<T>::kOffsetBasis;
-  for (const char* c = input; *c; ++c) {
-    hash *= FnvTraits<T>::kFnvPrime;
-    hash ^= static_cast<unsigned char>(*c);
-  }
-  return hash;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T>
 T HashFnv1a(const char* input) {
-  T hash = FnvTraits<T>::kOffsetBasis;
-  for (const char* c = input; *c; ++c) {
-    hash ^= static_cast<unsigned char>(*c);
-    hash *= FnvTraits<T>::kFnvPrime;
-  }
-  return hash;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline uint16_t HashFnv1<uint16_t>(const char* input) {
-  uint32_t hash = HashFnv1<uint32_t>(input);
-  return (hash >> 16) ^ (hash & 0xffff);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <>
 inline uint16_t HashFnv1a<uint16_t>(const char* input) {
-  uint32_t hash = HashFnv1a<uint32_t>(input);
-  return (hash >> 16) ^ (hash & 0xffff);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template <typename T>
@@ -99,35 +89,17 @@ const NamedHashFunction<uint64_t> kHashFunctions64[] = {
 
 inline NamedHashFunction<uint16_t>::HashFunction FindHashFunction16(
     const char* name) {
-  std::size_t size = sizeof(kHashFunctions16) / sizeof(kHashFunctions16[0]);
-  for (std::size_t i = 0; i < size; ++i) {
-    if (std::strcmp(name, kHashFunctions16[i].name) == 0) {
-      return kHashFunctions16[i].function;
-    }
-  }
-  return nullptr;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline NamedHashFunction<uint32_t>::HashFunction FindHashFunction32(
     const char* name) {
-  std::size_t size = sizeof(kHashFunctions32) / sizeof(kHashFunctions32[0]);
-  for (std::size_t i = 0; i < size; ++i) {
-    if (std::strcmp(name, kHashFunctions32[i].name) == 0) {
-      return kHashFunctions32[i].function;
-    }
-  }
-  return nullptr;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline NamedHashFunction<uint64_t>::HashFunction FindHashFunction64(
     const char* name) {
-  std::size_t size = sizeof(kHashFunctions64) / sizeof(kHashFunctions64[0]);
-  for (std::size_t i = 0; i < size; ++i) {
-    if (std::strcmp(name, kHashFunctions64[i].name) == 0) {
-      return kHashFunctions64[i].function;
-    }
-  }
-  return nullptr;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace flatbuffers
